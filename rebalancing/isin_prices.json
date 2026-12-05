@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T19:03:21.590Z",
+ "updated": "2026-12-05T00:10:34.353Z",
  "prices": {
   "IE00B5BMR087": {
    "price": 739.55,
@@ -110,9 +110,9 @@
    "source": "Yahoo Finance"
   },
   "IE00BDBRDM35": {
-   "price": 4.8762,
+   "price": 4.8833,
    "currency": "EUR",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "symbol": "0GGH.L",
    "exchange": "LSE",
    "name": "ISHARES GLB AGG EUR-H ACC",
@@ -299,9 +299,9 @@
    "source": "Yahoo Finance"
   },
   "IE000BI8OT95": {
-   "price": 164.46,
+   "price": 162.86,
    "currency": "EUR",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "symbol": "MWRD.MI",
    "exchange": "MIL",
    "name": "AM CORE MSCI WORLD U ETF ACC",
