@@ -1,4 +1,4 @@
-// Převod listů Excelu (formát zadání D&Z) na datový model pro engine.js.
+// Převod listů Excelu (formát zadání) na datový model pro engine.js.
 // Vstup: { názevListu: [[buňky řádku], …] }, kde první řádek je hlavička.
 // Nezávislé na prohlížeči: stejnou funkci používá web (SheetJS) i testy (data.json).
 

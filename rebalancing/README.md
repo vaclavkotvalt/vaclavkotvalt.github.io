@@ -2,7 +2,7 @@
 
 Nástroj pro portfolio manažera: ukáže, kteří klienti se vzdálili od cílového portfolia, co konkrétně
 koupit a prodat, kolik zásah stojí na daních a poplatcích a kdy se vyplatí počkat.
-Vznikl jako řešení case study Dvořák & Zedník Wealth Management.
+Vznikl jako řešení case study; ukázková data jsou smyšlená.
 
 - **Nástroj:** <https://vaclavkotvalt.cz/rebalancing/> (statická stránka, nic se neinstaluje)
 - **Pravidla, předpoklady a výstup pro data ze zadání:** sekce „Jak nástroj rozhoduje“ na stránce

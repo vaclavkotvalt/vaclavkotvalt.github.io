@@ -11,7 +11,7 @@ přeskočené – web se aktualizuje až dalším commitem do `main`.
   `.github/workflows/update-macro-data.yml` přes FRED API (secret `FRED_API_KEY`)
 - `olympiada/` – stránka o Ekonomické olympiádě (výsledky, Test Master, setkání s prezidentem, na webu (síň slávy EO), na sociálních sítích, média).
   Odkazy na ni vedou z Úspěchů, od Test Mastera a z upoutávky nad Kontaktem; je v sitemapě.
-- `rebalancing/` – nástroj Rebalancování portfolií (řešení case study Dvořák & Zedník, smyšlená data).
+- `rebalancing/` – nástroj Rebalancování portfolií (řešení case study, smyšlená data; jméno zadavatele case study nikde neuvádět).
   Výpočet v `rebalancing/engine.js` (testy `node --test rebalancing/test.mjs`), čtení Excelu `io.js`, zobrazení
   `index.html`. Ceny ETF a kurzy ČNB stahuje každý pracovní den `.github/workflows/update-market-data.yml`;
   ostatní ISINy dohledává Cloudflare Worker (`rebalancing/worker/`, nasazený ručně, adresa ve `WORKER_URL`).

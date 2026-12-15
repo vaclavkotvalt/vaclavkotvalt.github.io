@@ -1,4 +1,4 @@
-"""Převede vstupní Excel (formát zadání D&Z) na rebalancing/data.json.
+"""Převede vstupní Excel (formát zadání) na rebalancing/data.json.
 
 Ukládá jen syrové řádky listů; mapování na datový model dělá rebalancing/io.js,
 stejně jako při nahrání souboru přímo v prohlížeči.
