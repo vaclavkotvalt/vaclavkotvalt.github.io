@@ -1,12 +1,9 @@
 {
- "source": "DZ_case_study_rebalancing_data.xlsx",
+ "source": "case_study_rebalancing_data.xlsx",
  "sheets": {
   "Čti mě": [
    [
     "Case study: rebalancování klientských portfolií"
-   ],
-   [
-    "Dvořák & Zedník Wealth Management"
    ],
    [
     "Všechna data jsou smyšlená. Klienti, pozice, ceny i kurzy slouží jen pro účely zadání a nemusí odpovídat trhu."
@@ -169,7 +166,7 @@
     30,
     10,
     0,
-    "Dlouholetý klient, část pozic nakoupena před přechodem k D&Z."
+    "Dlouholetý klient, část pozic nakoupena před přechodem k současnému správci."
    ]
   ],
   "Pozice": [
