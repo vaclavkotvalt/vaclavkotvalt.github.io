@@ -103,6 +103,10 @@
   .stat .t { color: var(--muted); font-size: 0.92rem; margin-top: 0.45rem; }
   figure { margin: 0.5rem 0 1.5rem; }
   figure img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
+  .eq { margin: 0.5rem 0 1.2rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; max-width: 44rem; }
+  .eq math { font-size: 1.15rem; margin: 0.6rem 0; color: var(--text); }
+  @media (max-width: 480px) { .eq { padding: 0.8rem; } .eq math { font-size: 0.95rem; } }
+  .eq p { color: var(--muted); font-size: 0.92rem; margin: 0.6rem 0; max-width: none; }
   figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
   .prose h3 { font-size: 1.1rem; font-weight: 600; margin: 1.6rem 0 0.5rem; }
   .prose ul { margin: 0 0 1rem; padding-left: 1.2rem; }
@@ -228,6 +232,20 @@
       <h3><span class="cs">Prediktivní regrese</span><span class="en">Predictive regression</span></h3>
       <p class="cs">Změnu nezaměstnanosti v příštích 12 měsících jsem vysvětloval meziroční změnou zahájených staveb a minulou změnou nezaměstnanosti (robustní chyby Newey–West, 12 zpoždění). V letech 1960–2019 vysvětluje bydlení 36 % rozptylu a koeficient je vysoce významný (t = −5,7). Pokles staveb o 10 % odpovídá zhruba +0,3 procentního bodu nezaměstnanosti během roku. Minulý vývoj nezaměstnanosti k tomu nepřidává nic.</p>
       <p class="en">I regressed the change in unemployment over the next 12 months on the year-on-year change in housing starts and the past change in unemployment (Newey–West standard errors, 12 lags). In 1960–2019 housing explains 36 % of the variance and the coefficient is highly significant (t = −5.7). A 10 % drop in starts corresponds to roughly +0.3 percentage points of unemployment over the year. Past unemployment adds nothing.</p>
+      <div class="eq cs">
+        <math display="block"><mrow><mi>Δ</mi><msub><mi>U</mi><mrow><mi>t</mi><mo>→</mo><mi>t</mi><mo>+</mo><mn>12</mn></mrow></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mo>⁢</mo><msub><mi>g</mi><mi>t</mi></msub><mo>+</mo><mi>γ</mi><mo>⁢</mo><mi>Δ</mi><msub><mi>U</mi><mrow><mi>t</mi><mo>−</mo><mn>12</mn><mo>→</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></mrow></math>
+<math display="block"><mrow><msub><mi>g</mi><mi>t</mi></msub><mo>=</mo><mn>100</mn><mo>⋅</mo><mo>(</mo><mi>ln</mi><mo>⁡</mo><msub><mover><mi>H</mi><mo>‾</mo></mover><mi>t</mi></msub><mo>−</mo><mi>ln</mi><mo>⁡</mo><msub><mover><mi>H</mi><mo>‾</mo></mover><mrow><mi>t</mi><mo>−</mo><mn>12</mn></mrow></msub><mo>)</mo></mrow></math>
+        <p>kde <i>ΔU<sub>t→t+12</sub></i> je změna míry nezaměstnanosti v procentních bodech za příštích 12 měsíců, <i>g<sub>t</sub></i> meziroční změna 3měsíčního průměru zahájených staveb <i>H̄<sub>t</sub></i> v procentech a <i>ΔU<sub>t−12→t</sub></i> změna nezaměstnanosti za posledních 12 měsíců. Odhad metodou nejmenších čtverců na měsíčních datech (t = 3/1960–12/2018, n = 706), v závorkách směrodatné chyby Newey–West:</p>
+        <math display="block"><mrow><mi>Δ</mi><msub><mover><mi>U</mi><mo>^</mo></mover><mrow><mi>t</mi><mo>→</mo><mi>t</mi><mo>+</mo><mn>12</mn></mrow></msub><mo>=</mo><munder><mrow><mo>−</mo><mn>0,05</mn></mrow><mrow><mo>(</mo><mn>0,09</mn><mo>)</mo></mrow></munder><mo>−</mo><munder><mn>0,030</mn><mrow><mo>(</mo><mn>0,005</mn><mo>)</mo></mrow></munder><mo>⁢</mo><msub><mi>g</mi><mi>t</mi></msub><mo>−</mo><munder><mn>0,04</mn><mrow><mo>(</mo><mn>0,10</mn><mo>)</mo></mrow></munder><mo>⁢</mo><mi>Δ</mi><msub><mi>U</mi><mrow><mi>t</mi><mo>−</mo><mn>12</mn><mo>→</mo><mi>t</mi></mrow></msub></mrow></math>
+        <p>R² = 0,36. Koeficient u <i>g<sub>t</sub></i> znamená, že pokles staveb o 10 % odpovídá zhruba +0,3 p.b. nezaměstnanosti během roku; minulá změna nezaměstnanosti je nevýznamná.</p>
+      </div>
+      <div class="eq en">
+        <math display="block"><mrow><mi>Δ</mi><msub><mi>U</mi><mrow><mi>t</mi><mo>→</mo><mi>t</mi><mo>+</mo><mn>12</mn></mrow></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mo>⁢</mo><msub><mi>g</mi><mi>t</mi></msub><mo>+</mo><mi>γ</mi><mo>⁢</mo><mi>Δ</mi><msub><mi>U</mi><mrow><mi>t</mi><mo>−</mo><mn>12</mn><mo>→</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></mrow></math>
+<math display="block"><mrow><msub><mi>g</mi><mi>t</mi></msub><mo>=</mo><mn>100</mn><mo>⋅</mo><mo>(</mo><mi>ln</mi><mo>⁡</mo><msub><mover><mi>H</mi><mo>‾</mo></mover><mi>t</mi></msub><mo>−</mo><mi>ln</mi><mo>⁡</mo><msub><mover><mi>H</mi><mo>‾</mo></mover><mrow><mi>t</mi><mo>−</mo><mn>12</mn></mrow></msub><mo>)</mo></mrow></math>
+        <p>where <i>ΔU<sub>t→t+12</sub></i> is the change in the unemployment rate in percentage points over the next 12 months, <i>g<sub>t</sub></i> the year-on-year change in the 3-month average of housing starts <i>H̄<sub>t</sub></i> in percent, and <i>ΔU<sub>t−12→t</sub></i> the change in unemployment over the past 12 months. Estimated by OLS on monthly data (t = 3/1960–12/2018, n = 706), Newey–West standard errors in parentheses:</p>
+        <math display="block"><mrow><mi>Δ</mi><msub><mover><mi>U</mi><mo>^</mo></mover><mrow><mi>t</mi><mo>→</mo><mi>t</mi><mo>+</mo><mn>12</mn></mrow></msub><mo>=</mo><munder><mrow><mo>−</mo><mn>0.05</mn></mrow><mrow><mo>(</mo><mn>0.09</mn><mo>)</mo></mrow></munder><mo>−</mo><munder><mn>0.030</mn><mrow><mo>(</mo><mn>0.005</mn><mo>)</mo></mrow></munder><mo>⁢</mo><msub><mi>g</mi><mi>t</mi></msub><mo>−</mo><munder><mn>0.04</mn><mrow><mo>(</mo><mn>0.10</mn><mo>)</mo></mrow></munder><mo>⁢</mo><mi>Δ</mi><msub><mi>U</mi><mrow><mi>t</mi><mo>−</mo><mn>12</mn><mo>→</mo><mi>t</mi></mrow></msub></mrow></math>
+        <p>R² = 0.36. The coefficient on <i>g<sub>t</sub></i> means a 10 % fall in starts corresponds to roughly +0.3 pp of unemployment over the year; past unemployment is insignificant.</p>
+      </div>
       <h3><span class="cs">Grangerova kauzalita</span><span class="en">Granger causality</span></h3>
       <p class="cs">V měsíčním modelu VAR (16 zpoždění podle AIC) bydlení statisticky předpovídá nezaměstnanost (p &lt; 0,001). Opačným směrem je vztah jen slabý (p = 0,02).</p>
       <p class="en">In a monthly VAR (16 lags by AIC) housing statistically predicts unemployment (p &lt; 0.001). The reverse direction is only weak (p = 0.02).</p>
