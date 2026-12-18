@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="cs" data-lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O kolik bydlení předbíhá nezaměstnanost? – Václav Kotvalt</title>
+<meta name="description" content="Na amerických datech od roku 1959: zahájené stavby předbíhají růst nezaměstnanosti v mediánu o 17 měsíců. Korelace, regrese, Grangerův test a test mimo vzorek.">
+<meta name="author" content="Václav Kotvalt">
+<link rel="canonical" href="https://vaclavkotvalt.cz/zapisnik/bydleni-a-nezamestnanost/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vaclavkotvalt.cz/zapisnik/bydleni-a-nezamestnanost/">
+<meta property="og:title" content="O kolik bydlení předbíhá nezaměstnanost? – Václav Kotvalt">
+<meta property="og:description" content="Na amerických datech od roku 1959: zahájené stavby předbíhají růst nezaměstnanosti v mediánu o 17 měsíců. Korelace, regrese, Grangerův test a test mimo vzorek.">
+<meta property="og:image" content="https://vaclavkotvalt.cz/zapisnik/bydleni-a-nezamestnanost/cykly-cs.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Písma: velké nadpisy stránek (h1) patkové, veškerý ostatní text Montserrat */
+    --font-heading: "Newsreader", Georgia, serif;
+    --font-text: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bg: #0d1a2b; --surface: #132339; --line: #23364f; --text: #e6ecf4;
+    --muted: #92a3ba; --accent: #8ab8ff; --accent-ink: #0d1a2b;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font-text);
+    font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  html[data-lang="cs"] .en, html[data-lang="en"] .cs { display: none !important; }
+
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar-in { max-width: 68rem; margin: 0 auto; padding: 0.85rem 16px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .bar a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+  .bar a:hover { color: var(--text); }
+  .logo { width: 1.5em; height: 1.5em; flex: none; fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .brand { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .bar .name { font-size: 1.15rem; color: var(--text); }
+  .bar-right { display: flex; align-items: center; gap: 1rem; }
+  @media (max-width: 560px) { .bar .back-long { display: none; } } /* na úzkém telefonu by se lišta nevešla */
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .lang button {
+    font: inherit; font-size: 0.85rem; padding: 0.3rem 0.7rem; border: 0; cursor: pointer;
+    background: transparent; color: var(--muted);
+  }
+  .lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+
+  main { max-width: 68rem; margin: 0 auto; padding: 0 16px 4rem; }
+  h1 { font-family: var(--font-heading); font-weight: 300; font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1; letter-spacing: -0.02em; margin: 3.5rem 0 1.25rem; }
+  .lead { color: var(--muted); max-width: 40rem; font-size: 1.2rem; margin: 0 0 3rem; }
+  h2 { font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin: 0; }
+
+  section.block { padding: 3rem 0; border-top: 1px solid var(--line); display: grid; gap: 1.25rem 3rem; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { section.block { grid-template-columns: 14rem 1fr; } }
+  .prose { max-width: 40rem; }
+  .prose p { margin: 0 0 1rem; }
+
+  .steps { list-style: none; margin: 0; padding: 0; max-width: 42rem; }
+  .steps li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .steps li:first-child { border-top: 1px solid var(--line); }
+  .steps .place { font-size: 2.1rem; line-height: 1; color: var(--accent); }
+  .steps .place small { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 0.35rem; }
+  .steps .what { font-weight: 500; }
+  .steps .detail { color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
+
+  .media { list-style: none; margin: 0; padding: 0; max-width: 42rem; }
+  .media li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  .media li:first-child { border-top: 1px solid var(--line); }
+  .media a { font-size: 1.15rem; text-decoration: none; color: var(--text); }
+  .media a:hover { color: var(--accent); text-decoration: underline; }
+  .media p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+  .btn {
+    display: inline-block; padding: 0.7rem 1.25rem; border-radius: 6px; text-decoration: none;
+    font-weight: 500; font-size: 0.98rem; border: 1px solid var(--line); color: var(--text); background: var(--surface);
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  footer { max-width: 68rem; margin: 0 auto; padding: 1.5rem 16px 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+</style>
+
+<style>
+  .meta { color: var(--muted); font-size: 0.95rem; margin: -0.5rem 0 2.5rem; }
+  .stats { display: grid; grid-template-columns: 1fr;  gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 0 0 1rem; }
+  @media (min-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } }
+  section.block > * { min-width: 0; }
+  .stat { background: var(--surface); padding: 1.1rem 1.2rem; }
+  .stat .n { font-family: var(--font-heading); font-size: 2.6rem; line-height: 1; color: var(--accent); }
+  .stat .t { color: var(--muted); font-size: 0.92rem; margin-top: 0.45rem; }
+  figure { margin: 0.5rem 0 1.5rem; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
+  .prose h3 { font-size: 1.1rem; font-weight: 600; margin: 1.6rem 0 0.5rem; }
+  .prose ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .prose li { margin: 0.3rem 0; }
+  .tbl-wrap { overflow-x: auto; margin: 0 0 1.5rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 500; white-space: normal; vertical-align: bottom; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.ongoing td { color: var(--muted); }
+  .note { color: var(--muted); font-size: 0.92rem; border-left: 2px solid var(--line); padding-left: 1rem; max-width: 40rem; }
+  .posts { list-style: none; margin: 0; padding: 0; max-width: 44rem; }
+  .posts li { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+  .posts li:first-child { border-top: 1px solid var(--line); }
+  .posts a.t { font-size: 1.3rem; text-decoration: none; color: var(--text); }
+  .posts a.t:hover { color: var(--accent); text-decoration: underline; }
+  .posts .d { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .posts p { margin: 0.35rem 0 0; color: var(--muted); }
+</style>
+<script>
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem('lang'); } catch (e) {}
+    l = l || ((navigator.language || 'cs').toLowerCase().indexOf('cs') === 0 ? 'cs' : 'en');
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="name brand" href="/"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M16 20 L50 80 L50 20"/><path d="M86 20 L50 54 L86 80"/></svg><span>Václav Kotvalt</span></a>
+  <div class="bar-right">
+    <a href="/zapisnik/"><span class="cs">← Zápisník</span><span class="en">← Notebook</span></a>
+    <div class="lang" role="group" aria-label="Jazyk / Language">
+      <button type="button" data-set="cs" aria-pressed="true">CZ</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div></header>
+
+
+<main>
+  <h1><span class="cs">O kolik bydlení předbíhá nezaměstnanost?</span><span class="en">How far does housing lead unemployment?</span></h1>
+  <p class="lead"><span class="cs">Často se říká, že stavebnictví je předzvěstí horšího trhu práce. Ověřil jsem si to na amerických datech od roku 1959: o kolik měsíců bydlení předbíhá, jak silný ten vztah je a jak často se mýlí.</span><span class="en">People often say housing warns of a weaker job market. I tested it on US data since 1959: how many months housing leads, how strong the link is and how often it gets it wrong.</span></p>
+  <p class="meta"><span class="cs">18. prosince 2026 · Václav Kotvalt · data do listopadu 2026</span><span class="en">18 December 2026 · Václav Kotvalt · data through November 2026</span></p>
+
+  <section class="block" aria-labelledby="h-short">
+    <h2 id="h-short"><span class="cs">Ve zkratce</span><span class="en">In short</span></h2>
+    <div>
+      <div class="stats">
+        <div class="stat"><div class="n">17</div><div class="t"><span class="cs">měsíců – medián předstihu vrcholu bydlení před začátkem růstu nezaměstnanosti</span><span class="en">months – median lead of the housing peak over the start of rising unemployment</span></div></div>
+        <div class="stat"><div class="n">8</div><div class="t"><span class="cs">měsíců – předstih, při kterém je vztah meziročních změn nejsilnější</span><span class="en">months – the lead at which year-on-year changes are most closely linked</span></div></div>
+        <div class="stat"><div class="n">36 %</div><div class="t"><span class="cs">změny nezaměstnanosti v příštích 12 měsících vysvětlí samotné bydlení</span><span class="en">of the change in unemployment over the next 12 months is explained by housing alone</span></div></div>
+        <div class="stat"><div class="n">7 z 8</div><div class="t"><span class="cs">signálů z bydlení následoval do tří let růst nezaměstnanosti</span><span class="en">housing signals were followed by rising unemployment within three years</span></div></div>
+      </div>
+      <p class="note"><span class="cs">Bydlení předbíhá nezaměstnanost spolehlivě co do směru, ale délka předstihu se mezi cykly hodně liší – od 7 do 49 měsíců. Je to užitečný ukazatel, ne hodiny, podle kterých lze časovat recesi.</span><span class="en">Housing reliably leads unemployment in direction, but the lead varies a lot between cycles – from 7 to 49 months. It is a useful indicator, not a clock for timing recessions.</span></p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-why">
+    <h2 id="h-why"><span class="cs">Proč by to mělo fungovat</span><span class="en">Why it should work</span></h2>
+    <div class="prose">
+      <p class="cs">Bydlení je na úrokové sazby nejcitlivější částí ekonomiky. Když zdraží hypotéky, lidé přestanou kupovat a developeři stavět jako první. Pokles se pak přelévá do stavebních firem, výroby materiálů, nábytku a spotřebičů. Firmy nejdřív přestanou nabírat a zkracují úvazky, propouštět začnou až později. Nezaměstnanost proto patří mezi nejvíce zpožděné ukazatele – když roste, cyklus se už obvykle láme.</p>
+      <p class="en">Housing is the most interest-rate-sensitive part of the economy. When mortgages get more expensive, buyers and developers are the first to pull back. The slowdown then spills over into construction firms, building materials, furniture and appliances. Companies first stop hiring and cut hours; layoffs come later. That is why unemployment is one of the most lagging indicators – by the time it rises, the cycle has usually already turned.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-cycles">
+    <h2 id="h-cycles"><span class="cs">Body obratu v jednotlivých cyklech</span><span class="en">Turning points cycle by cycle</span></h2>
+    <div>
+      <figure>
+        <img class="cs" src="cykly-cs.png" width="1200" height="720" alt="Sloupcový graf: předstih vrcholu zahájených staveb před začátkem růstu nezaměstnanosti v jednotlivých cyklech, medián 17 měsíců.">
+        <img class="en" src="cykly-en.png" width="1200" height="720" alt="Bar chart: lead of the peak in housing starts over the start of rising unemployment in each cycle, median 17 months.">
+        <figcaption><span class="cs">Měsíce od vrcholu zahájených staveb (vyhlazená řada) do začátku trvalého růstu nezaměstnanosti. * Probíhající cyklus.</span><span class="en">Months from the peak in housing starts (smoothed) to the start of a sustained rise in unemployment. * Ongoing cycle.</span></figcaption>
+      </figure>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th><span class="cs">Cyklus</span><span class="en">Cycle</span></th>
+            <th><span class="cs">Vrchol bydlení</span><span class="en">Housing peak</span></th>
+            <th><span class="cs">Nezaměstnanost začala růst</span><span class="en">Unemployment started rising</span></th>
+            <th class="num"><span class="cs">Předstih (měs.)</span><span class="en">Lead (mo.)</span></th>
+            <th class="num"><span class="cs">Do +0,5 p.b. (měs.)</span><span class="en">To +0.5 pp (mo.)</span></th>
+            <th class="num"><span class="cs">Pokles staveb</span><span class="en">Fall in starts</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td>1969–70</td><td>12/1968</td><td>7/1969</td><td class="num">7</td><td class="num">13</td><td class="num">−22 %</td></tr>
+            <tr><td>1973–75</td><td>11/1972</td><td>11/1973</td><td class="num">12</td><td class="num">19</td><td class="num">−59 %</td></tr>
+            <tr><td>1980–82</td><td>6/1978</td><td>8/1979</td><td class="num">14</td><td class="num">20</td><td class="num">−57 %</td></tr>
+            <tr><td>1990–91</td><td>3/1986</td><td>4/1990</td><td class="num">49</td><td class="num">54</td><td class="num">−50 %</td></tr>
+            <tr><td>2001</td><td>12/1998</td><td>12/2000</td><td class="num">24</td><td class="num">30</td><td class="num">−10 %</td></tr>
+            <tr><td>2008–09</td><td>11/2005</td><td>7/2007</td><td class="num">20</td><td class="num">27</td><td class="num">−75 %</td></tr>
+            <tr class="ongoing"><td>2023–25*</td><td>1/2022</td><td>7/2023</td><td class="num">18</td><td class="num">28</td><td class="num">−27 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p class="cs">Medián předstihu je 17 měsíců, do viditelného růstu nezaměstnanosti o půl procentního bodu zhruba dva roky. Rozptyl je ale velký. Rok 1990 je výjimka: stavebnictví tehdy začalo padat už v roce 1986 po daňové reformě a s cyklem to souviselo jen volně. V roce 2001 zase bydlení kleslo jen o 10 % – recesi tehdy táhly technologické firmy, ne nemovitosti. Covid jsem vynechal, protože šlo o vnější šok, který žádný ukazatel předpovědět nemohl.</p>
+        <p class="en">The median lead is 17 months, and roughly two years until unemployment visibly rises by half a percentage point. The spread is wide, though. 1990 is an outlier: construction started falling as early as 1986 after the tax reform, only loosely tied to the cycle. In 2001 housing fell just 10 % – that recession was driven by tech companies, not real estate. I left out Covid, an external shock no indicator could have predicted.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-corr">
+    <h2 id="h-corr"><span class="cs">Při jakém předstihu je vztah nejsilnější</span><span class="en">At what lead the link is strongest</span></h2>
+    <div>
+      <figure>
+        <img class="cs" src="korelace-cs.png" width="1200" height="720" alt="Sloupcový graf korelace meziroční změny zahájených staveb se změnou nezaměstnanosti o 0 až 36 měsíců později; maximum při 8 měsících.">
+        <img class="en" src="korelace-en.png" width="1200" height="720" alt="Bar chart of the correlation between the year-on-year change in housing starts and the change in unemployment 0 to 36 months later; peak at 8 months.">
+        <figcaption><span class="cs">Korelace meziroční změny zahájených staveb (3měsíční průměr) s meziroční změnou nezaměstnanosti o k měsíců později, 1960–2019.</span><span class="en">Correlation of the year-on-year change in housing starts (3-month average) with the year-on-year change in unemployment k months later, 1960–2019.</span></figcaption>
+      </figure>
+      <div class="prose">
+        <p class="cs">Vztah je nejsilnější při předstihu 8 měsíců (korelace −0,68) a zůstává silný v celém pásmu 5–12 měsíců. Po dvou letech prakticky mizí. Bydlení tedy říká hlavně to, co se s trhem práce stane během příštího roku.</p>
+        <p class="en">The link is strongest at an 8-month lead (correlation −0.68) and stays strong across the 5–12 month range. After two years it practically disappears. Housing mainly tells you what will happen to the job market over the next year.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-model">
+    <h2 id="h-model"><span class="cs">Ekonometrický test</span><span class="en">Econometric test</span></h2>
+    <div class="prose">
+      <h3><span class="cs">Prediktivní regrese</span><span class="en">Predictive regression</span></h3>
+      <p class="cs">Změnu nezaměstnanosti v příštích 12 měsících jsem vysvětloval meziroční změnou zahájených staveb a minulou změnou nezaměstnanosti (robustní chyby Newey–West, 12 zpoždění). V letech 1960–2019 vysvětluje bydlení 36 % rozptylu a koeficient je vysoce významný (t = −5,7). Pokles staveb o 10 % odpovídá zhruba +0,3 procentního bodu nezaměstnanosti během roku. Minulý vývoj nezaměstnanosti k tomu nepřidává nic.</p>
+      <p class="en">I regressed the change in unemployment over the next 12 months on the year-on-year change in housing starts and the past change in unemployment (Newey–West standard errors, 12 lags). In 1960–2019 housing explains 36 % of the variance and the coefficient is highly significant (t = −5.7). A 10 % drop in starts corresponds to roughly +0.3 percentage points of unemployment over the year. Past unemployment adds nothing.</p>
+      <h3><span class="cs">Grangerova kauzalita</span><span class="en">Granger causality</span></h3>
+      <p class="cs">V měsíčním modelu VAR (16 zpoždění podle AIC) bydlení statisticky předpovídá nezaměstnanost (p &lt; 0,001). Opačným směrem je vztah jen slabý (p = 0,02).</p>
+      <p class="en">In a monthly VAR (16 lags by AIC) housing statistically predicts unemployment (p &lt; 0.001). The reverse direction is only weak (p = 0.02).</p>
+      <h3><span class="cs">Test mimo vzorek</span><span class="en">Out-of-sample test</span></h3>
+      <p class="cs">Aby nešlo jen o to, že model zpětně sedí na historii, odhadoval jsem ho vždy jen z dat dostupných v daném okamžiku a předpovídal roky 1990–2025. Ve srovnání s modelem bez bydlení snížil chybu prognózy o 11 %, bez covidového období o 16 %. Zlepšení je statisticky významné (Clark–West t ≈ 2,2).</p>
+      <p class="en">To make sure the model doesn’t just fit history in hindsight, I estimated it only on data available at each point in time and forecast 1990–2025. Compared with a model without housing it cut the forecast error by 11 %, or by 16 % excluding the Covid period. The improvement is statistically significant (Clark–West t ≈ 2.2).</p>
+      <h3><span class="cs">Jak často se mýlí</span><span class="en">How often it is wrong</span></h3>
+      <p class="cs">Jako jednoduchý signál jsem bral pokles 6měsíčního průměru zahájených staveb o 15 % meziročně. Z osmi takových signálů sedm následoval do tří let růst nezaměstnanosti; jediný falešný přišel v roce 1966. Signál nezachytil rok 2001 a covid. V reálném čase přichází signál později než vrchol, takže jeho předstih je kratší – v mediánu asi 8 měsíců.</p>
+      <p class="en">As a simple signal I used a 15 % year-on-year fall in the 6-month average of housing starts. Seven of eight such signals were followed by rising unemployment within three years; the only false one came in 1966. The signal missed 2001 and Covid. In real time the signal fires later than the peak, so its lead is shorter – about 8 months at the median.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-now">
+    <h2 id="h-now"><span class="cs">A co dnes</span><span class="en">And today</span></h2>
+    <div class="prose">
+      <p class="cs">Zahájené stavby jsou zhruba o čtvrtinu pod vrcholem z roku 2022. Signál z roku 2023 se naplnil jen mírně: nezaměstnanost do konce roku 2025 vzrostla asi o 0,9 procentního bodu a od té doby klesá ke 4 %. V listopadu 2026 odpovídalo tempo zahájených staveb 1,19 milionu domů a bytů ročně, meziročně téměř o 10 % méně; pod 1,2 milionu kleslo letos podruhé, naposledy předtím na jaře 2020. Šestiměsíční průměr je ale meziročně jen asi −3 %, takže model na příštích 12 měsíců čeká růst nezaměstnanosti jen kolem +0,2 procentního bodu. Bydlení teď ukazuje mírný tlak, ne ostrý signál – a proto ho sleduji spolu s trhem práce a kreditními spready.</p>
+      <p class="en">Housing starts are about a quarter below their 2022 peak. The 2023 signal played out only mildly: unemployment rose by about 0.9 percentage points by the end of 2025 and has since fallen back towards 4 %. In November 2026 starts ran at an annual rate of 1.19 million homes, almost 10 % lower than a year earlier; this year the rate has dipped below 1.2 million twice, last seen in spring 2020. The 6-month average, however, is only about −3 % year on year, so the model expects unemployment to rise by just around +0.2 percentage points over the next 12 months. Housing currently shows mild pressure, not a sharp signal – which is why I watch it together with the labour market and credit spreads.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-method">
+    <h2 id="h-method"><span class="cs">Data a omezení</span><span class="en">Data and limitations</span></h2>
+    <div class="prose">
+      <ul class="cs">
+        <li>Data: zahájené stavby domů a bytů, sezónně očištěné roční tempo (U.S. Census Bureau, řada HOUST) a míra nezaměstnanosti (BLS, řada UNRATE) přes FRED, měsíčně 1959–11/2026. Chybějící říjen 2025 je dopočten interpolací.</li>
+        <li>Body obratu jsem určil na vyhlazených řadách (centrovaný 7měsíční, resp. 5měsíční průměr) jako lokální extrémy v okně ±15 měsíců.</li>
+        <li>Cyklů je jen šest až osm, takže medián stojí na málo pozorováních.</li>
+        <li>Používám dnešní, zpětně revidovaná data, ne verze dostupné v reálném čase.</li>
+        <li>Jde o jeden ukazatel. Izolovaně ho brát nelze – vypovídací hodnotu má, až když ukazují stejným směrem i ostatní. Jak skládám ukazatele do fází cyklu, popisuji ve studii <a href="https://doi.org/10.5281/zenodo.21628662" target="_blank" rel="noopener">A Probabilistic Macroeconomic Regime Framework</a>.</li>
+      </ul>
+      <ul class="en">
+        <li>Data: housing starts, seasonally adjusted annual rate (U.S. Census Bureau, series HOUST) and the unemployment rate (BLS, series UNRATE) via FRED, monthly 1959–11/2026. The missing October 2025 value is interpolated.</li>
+        <li>Turning points are dated on smoothed series (centred 7-month and 5-month averages) as local extremes in a ±15-month window.</li>
+        <li>There are only six to eight cycles, so the median rests on few observations.</li>
+        <li>I use today’s revised data, not the vintages available in real time.</li>
+        <li>This is one indicator. It shouldn’t be read in isolation – it carries weight only when others point the same way. How I combine indicators into cycle phases is described in my paper <a href="https://doi.org/10.5281/zenodo.21628662" target="_blank" rel="noopener">A Probabilistic Macroeconomic Regime Framework</a>.</li>
+      </ul>
+      <p class="note"><span class="cs">Text vyjadřuje můj osobní názor, nikoli názor mého zaměstnavatele, a není investičním doporučením.</span><span class="en">This text reflects my personal view, not that of my employer, and is not investment advice.</span></p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-more">
+    <h2 id="h-more"><span class="cs">Dál</span><span class="en">More</span></h2>
+    <div class="actions">
+      <a class="btn primary" href="/zapisnik/"><span class="cs">Další zápisky</span><span class="en">More notes</span></a>
+      <a class="btn" href="/kvartaly/"><span class="cs">Podobné kvartály</span><span class="en">Similar Quarters</span></a>
+      <a class="btn" href="/#kontakt"><span class="cs">Kontakt</span><span class="en">Contact</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Václav Kotvalt</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.lang button');
+    function setLang(l) {
+      root.setAttribute('data-lang', l);
+      root.setAttribute('lang', l);
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'); });
+      document.title = l === 'en' ? 'How far does housing lead unemployment? – Václav Kotvalt' : 'O kolik bydlení předbíhá nezaměstnanost? – Václav Kotvalt';
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    setLang(root.getAttribute('data-lang') === 'en' ? 'en' : 'cs');
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  })();
+</script>
+</body>
+</html>

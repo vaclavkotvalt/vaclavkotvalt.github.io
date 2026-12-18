@@ -16,6 +16,11 @@ přeskočené – web se aktualizuje až dalším commitem do `main`.
   `index.html`. Ceny ETF a kurzy ČNB stahuje každý pracovní den `.github/workflows/update-market-data.yml`;
   ostatní ISINy dohledává Cloudflare Worker (`rebalancing/worker/`, nasazený ručně, adresa ve `WORKER_URL`).
   Je v sitemapě.
+- `zapisnik/` – Zápisník: krátké analýzy, myšlenky a mini projekty. `zapisnik/index.html` je seznam zápisků
+  (nejnovější nahoru), každý zápisek má vlastní složku `zapisnik/<slug>/index.html` s obrázky vedle sebe
+  (grafy ve verzi `-cs.png` a `-en.png`, tmavé pozadí `#132339`). Odkaz vede z Projektů na hlavní stránce;
+  seznam i každý zápisek patří do sitemapy. Zápisky končí upozorněním, že jde o osobní názor, ne názor
+  zaměstnavatele, a nejde o investiční doporučení.
 - `hudba/` – skrytý hudební přehrávač (PWA, čte složku s hudbou v telefonu, ovládání z notifikační lišty).
   Odkaz jen nenápadně v patičce hlavní stránky, `noindex` a záměrně **není** v sitemapě.
   Funguje offline: písma má v `hudba/fonts/` (ne z Google Fonts) a `hudba/sw.js` drží všechny soubory v cache.

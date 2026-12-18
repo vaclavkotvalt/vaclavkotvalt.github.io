@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vaclavkotvalt.cz/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://vaclavkotvalt.cz/kvartaly/</loc>
@@ -15,5 +15,13 @@
   <url>
     <loc>https://vaclavkotvalt.cz/rebalancing/</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://vaclavkotvalt.cz/zapisnik/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://vaclavkotvalt.cz/zapisnik/bydleni-a-nezamestnanost/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
