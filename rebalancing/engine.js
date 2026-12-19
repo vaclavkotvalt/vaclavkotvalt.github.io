@@ -1,6 +1,6 @@
 // Výpočetní jádro nástroje pro rebalancování. Čisté funkce bez DOM a bez I/O:
 // vstupem je datový model (viz io.js) a nastavení, výstupem prostý objekt.
-// Texty pro uživatele nevrací – jen kódy a čísla, popisky skládá zobrazení.
+// Texty pro uživatele nevrací - jen kódy a čísla, popisky skládá zobrazení.
 
 export const DEFAULTS = {
   bandAbs: 5,            // tolerance kolem cíle v p. b. …
@@ -18,7 +18,7 @@ export const DEFAULTS = {
   taxFO: 15,             // daň z příjmů FO (§ 10 ZDP) v %
   taxPO: 21,             // daň z příjmů PO v %
   valueTestLimit: 100000,   // hodnotový test FO: úhrn hrubých příjmů ze všech prodejů CP za rok
-  valueTestMonth: 12,       // … počítá se s ním až v prosinci – dřív není jisté, co se v roce ještě prodá
+  valueTestMonth: 12,       // … počítá se s ním až v prosinci - dřív není jisté, co se v roce ještě prodá
   timeTestYears: 3,
   lotMethod: 'fifo',     // 'fifo' = nejstarší první (nejlépe doložitelné pro časový test), 'tax' = výběr konkrétních lotů
   taxableBandMult: 2,    // zdanitelné loty se ziskem prodávat jen nad 2× pásmem, a to jen ten přesah (0 = vypnuto)
@@ -161,7 +161,7 @@ function analyzeClient(client, data, ctx) {
     };
   });
 
-  // ETF s nulovým cílem bez ceny (a bez pozic) se vynechá – nemá co ocenit
+  // ETF s nulovým cílem bez ceny (a bez pozic) se vynechá - nemá co ocenit
   const tickers = [...new Set([...Object.keys(client.targets).filter(k => k !== 'CASH'), ...lots.map(l => l.ticker)])].filter(t => inst[t]);
   const held = Object.fromEntries(tickers.map(t => [t, sum(lots.filter(l => l.ticker === t), l => l.qty)]));
   const state = valuation(held, cash, ctx);
@@ -176,7 +176,7 @@ function analyzeClient(client, data, ctx) {
   if (state.cashCZK < reserveNow) triggers.push({ code: 'liquidity', reserve: reserveNow, cash: state.cashCZK });
 
   const warnings = clientWarnings(client, flows, state, ctx);
-  // Pohyby mezi datem souboru a datem ocenění už měly proběhnout – nástroj je nezapočte, hotovost musí sedět ze souboru
+  // Pohyby mezi datem souboru a datem ocenění už měly proběhnout - nástroj je nezapočte, hotovost musí sedět ze souboru
   // u tržního ocenění se počítá od data souboru (bez data v souboru od počátku), jinak od data ocenění
   const fileDate = 'fileAsOf' in data ? data.fileAsOf : data.asOf;
   const past = data.flows.filter(own).filter(f => f.date > (fileDate || '0000-00-00') && f.date <= asOf);
@@ -189,13 +189,13 @@ function analyzeClient(client, data, ctx) {
   };
 
   const now = nextBusinessDay(addDays(asOf, 1));
-  // Chybné cíle (součet ≠ 100 %): žádné obchody, dokud se neopraví – jinak by se obchodovalo podle špatného zadání
+  // Chybné cíle (součet ≠ 100 %): žádné obchody, dokud se neopraví - jinak by se obchodovalo podle špatného zadání
   const targetSum = sum(Object.values(client.targets));
   if (Math.abs(targetSum - 100) > 0.01) {
     return { ...base, status: 'act', decision: { date: null, reasons: [{ code: 'badTargets', sum: targetSum }] }, plan: null, alt: null, altFollow: null };
   }
   const plan = (date) => planAt(date, { client, lots, held, cash, flows, tickers }, ctx);
-  // plný rebalancing bez daňově šetrného pravidla – pro srovnání s čekáním na osvobození
+  // plný rebalancing bez daňově šetrného pravidla - pro srovnání s čekáním na osvobození
   const ctxFull = { ...ctx, S: { ...S, taxableBandMult: 0 } };
   const planFull = (date) => planAt(date, { client, lots, held, cash, flows, tickers }, ctxFull);
   if (!triggers.length) {
@@ -206,7 +206,7 @@ function analyzeClient(client, data, ctx) {
   const reasons = triggers.map(t => ({ ...t }));
   let date = now;
 
-  // 1) Vklad v blízké době: srovnat stejný výsledek dvěma cestami –
+  // 1) Vklad v blízké době: srovnat stejný výsledek dvěma cestami -
   //    a) zásah hned + druhé kolo obchodů po příchodu vkladu, b) počkat a obchodovat jednou
   const inflow = flows.find(f => f.amount > 0 && f.days <= S.inflowWaitDays);
   let altFollow = null;
@@ -245,7 +245,7 @@ function analyzeClient(client, data, ctx) {
   }
   if (p.tax.amount > 0) reasons.push({ code: 'taxDue', amount: p.tax.amount });
   if (p.tax.valueTestPending) reasons.push({ code: 'valueTestLater', amount: p.tax.amount, proceeds: p.tax.proceedsAll });
-  // Prosinec: zdanitelný prodej nad limitem rozdělit na prosinec a leden – každá část se vejde do hodnotového testu svého roku
+  // Prosinec: zdanitelný prodej nad limitem rozdělit na prosinec a leden - každá část se vejde do hodnotového testu svého roku
   if (client.taxRegime === 'FO' && p.tax.amount > 0 && +p.date.slice(5, 7) === 12 && p.tax.proceedsAll <= 2 * S.valueTestLimit) {
     reasons.push({ code: 'splitYear', limit: S.valueTestLimit, proceeds: p.tax.proceedsAll, saving: p.tax.amount });
   }
@@ -501,7 +501,7 @@ export function taxOf(soldLots, regime, S, date = null) {
   const taxable = soldLots.filter(l => !l.exempt);
   const proceedsAll = sum(soldLots, l => l.proceedsCZK);
   const net = sum(taxable, l => l.gainCZK);
-  // Osvobození platí jen tehdy, když za celý rok nebudou další prodeje – s jistotou to jde říct až v prosinci.
+  // Osvobození platí jen tehdy, když za celý rok nebudou další prodeje - s jistotou to jde říct až v prosinci.
   // Dřív se daň počítá bez něj a nástroj jen upozorní, že by se v prosinci mohlo uplatnit.
   const fits = taxable.length > 0 && proceedsAll <= S.valueTestLimit;
   const yearEnd = !date || +date.slice(5, 7) >= S.valueTestMonth;

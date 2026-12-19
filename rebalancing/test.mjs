@@ -92,7 +92,7 @@ test('Klient A: čekání na vklad je levnější než zásah hned + druhé kolo
   const a = C('A'), r = a.decision.reasons.find(x => x.code === 'waitInflow');
   assert.ok(a.altFollow && a.altFollow.trades.length > 0);
   assert.ok(r.costWait < r.costNow + r.costFollow);
-  assert.ok(r.costNow < r.costWait); // samotný zásah hned je levnější – proto je potřeba srovnávat obě kola
+  assert.ok(r.costNow < r.costWait); // samotný zásah hned je levnější - proto je potřeba srovnávat obě kola
   assert.ok(r.soldWait < r.soldNow);
 });
 
@@ -227,7 +227,7 @@ test('hodnotový test až v prosinci, rozdělení přes přelom roku, využití 
   const x = analyze({ ...d, asOf: '2026-11-02' }).clients[0];
   const h = x.decision.reasons.find(r => r.code === 'harvest');
   assert.ok(h && h.lots[0].ticker === 'AVWS' && h.saving > 1000);
-  // malý zdanitelný prodej (100–200 tis. Kč) v prosinci → návrh rozdělit na prosinec a leden
+  // malý zdanitelný prodej (100-200 tis. Kč) v prosinci → návrh rozdělit na prosinec a leden
   const d2 = { ...d, clients: [{ ...d.clients[0], targets: { VWCE: 94.5, AVWS: 0, EUNA: 5.5, IGLN: 0, CASH: 0 } }], lots: [d.lots[0]] };
   const dec = analyze({ ...d2, asOf: '2026-12-01' }, { taxableBandMult: 0 }).clients[0];
   assert.ok(dec.plan.tax.proceedsAll > 100000 && dec.plan.tax.proceedsAll <= 200000);

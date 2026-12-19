@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Podobné kvartály</title>
-<meta name="description" content="Vyberte čtvrtletí z historie a najděte nejpodobnější kvartály podle makroekonomických dat – úrovní i trendů růstu, inflace, nezaměstnanosti, sazeb a spreadů.">
+<meta name="description" content="Vyberte čtvrtletí z historie a najděte nejpodobnější kvartály podle makroekonomických dat - úrovní i trendů růstu, inflace, nezaměstnanosti, sazeb a spreadů.">
 <meta name="author" content="Václav Kotvalt">
 <link rel="canonical" href="https://vaclavkotvalt.cz/kvartaly/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Podobné kvartály – Václav Kotvalt">
+<meta property="og:title" content="Podobné kvartály - Václav Kotvalt">
 <meta property="og:description" content="Který kvartál v historii se nejvíc podobá tomu, který vás zajímá?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,7 +185,7 @@
     .bar .back-long { display: none; }
     #yBtn { font-size: 1.9rem; }
     .seg button { font-size: 1.2rem; min-width: 3.2rem; }
-    /* na mobilu: ‹ rok › nahoře, Q1–Q4 pod tím */
+    /* na mobilu: ‹ rok › nahoře, Q1-Q4 pod tím */
     #qPrev { order: 1; } .ysel { order: 2; } #qNext { order: 3; }
     .picker-row .br { display: block; order: 4; flex-basis: 100%; height: 0; }
     .seg { order: 5; }
@@ -226,7 +226,7 @@
 
 <main>
   <h1><span class="cs">Podobné kvartály</span><span class="en">Similar Quarters</span></h1>
-  <p class="lead"><span class="cs">Vyberte čtvrtletí z historie a nástroj najde kvartály, které se mu nejvíc podobaly – podle úrovní i trendů růstu, inflace, trhu práce, úrokových sazeb a spreadů. A ukáže, co po nich následovalo.</span><span class="en">Pick a quarter from history and the tool finds the quarters that resembled it most – by the levels and trends of growth, inflation, the labour market, interest rates and spreads. And it shows what came next.</span></p>
+  <p class="lead"><span class="cs">Vyberte čtvrtletí z historie a nástroj najde kvartály, které se mu nejvíc podobaly - podle úrovní i trendů růstu, inflace, trhu práce, úrokových sazeb a spreadů. A ukáže, co po nich následovalo.</span><span class="en">Pick a quarter from history and the tool finds the quarters that resembled it most - by the levels and trends of growth, inflation, the labour market, interest rates and spreads. And it shows what came next.</span></p>
 
   <p id="status"><span class="cs">Načítám data…</span><span class="en">Loading data…</span></p>
 
@@ -251,7 +251,7 @@
     </section>
 
     <details class="panel more">
-      <summary><span class="cs">Další nastavení <span class="muted small">– okno, počet výsledků, ukazatele…</span></span><span class="en">More settings <span class="muted small">– window, number of results, indicators…</span></span></summary>
+      <summary><span class="cs">Další nastavení <span class="muted small">- okno, počet výsledků, ukazatele…</span></span><span class="en">More settings <span class="muted small">- window, number of results, indicators…</span></span></summary>
       <div class="controls">
         <label class="f"><span><span class="cs">Porovnávané okno</span><span class="en">Comparison window</span></span>
           <select id="w">
@@ -345,8 +345,8 @@
       <p class="muted small"><span class="cs">Zpětný test: pro každý kvartál v historii nástroj s aktuálním nastavením najde podobné kvartály a podíl těch, po kterých přišla recese, bere jako odhad pravděpodobnosti recese. Ten pak porovná s tím, co se opravdu stalo.</span><span class="en">Backtest: for every quarter in history the tool finds similar quarters with the current settings and takes the share of those followed by a recession as the estimated recession probability, then compares it with what actually happened.</span></p>
 
       <div class="bt-part" data-mode="hist">
-        <h3><span class="cs">Historicky – jen data dostupná v daném okamžiku</span><span class="en">Historically – only data available at the time</span></h3>
-        <p class="muted small"><span class="cs">Analogy se hledají jen mezi kvartály, u kterých už tehdy bylo známo, co po nich následovalo. Žádný pohled do budoucnosti – takhle by nástroj fungoval, kdyby ho někdo používal v reálném čase.</span><span class="en">Analogues are searched only among quarters whose aftermath was already known at the time. No look-ahead – this is how the tool would have worked if used in real time.</span></p>
+        <h3><span class="cs">Historicky - jen data dostupná v daném okamžiku</span><span class="en">Historically - only data available at the time</span></h3>
+        <p class="muted small"><span class="cs">Analogy se hledají jen mezi kvartály, u kterých už tehdy bylo známo, co po nich následovalo. Žádný pohled do budoucnosti - takhle by nástroj fungoval, kdyby ho někdo používal v reálném čase.</span><span class="en">Analogues are searched only among quarters whose aftermath was already known at the time. No look-ahead - this is how the tool would have worked if used in real time.</span></p>
         <div class="summary num bt-tiles"></div>
         <div class="chart bt-chart"></div>
         <div class="legend bt-legend"></div>
@@ -354,8 +354,8 @@
       </div>
 
       <div class="bt-part" data-mode="gen">
-        <h3><span class="cs">Obecně – včetně pozdějších dat</span><span class="en">In general – including later data</span></h3>
-        <p class="muted small"><span class="cs">Analogy se hledají v celé historii, tedy i mezi kvartály, které přišly až později (vyloučené je jen okolí vybraného kvartálu). Ukazuje, jak dobře srovnání funguje, když se může „naučit“ ze všech dostupných dat – výsledek je proto optimističtější než historický.</span><span class="en">Analogues are searched across the whole history, including quarters that came later (only the neighbourhood of the quarter is excluded). It shows how well the comparison works when it can “learn” from all available data, so the result is more optimistic than the historical one.</span></p>
+        <h3><span class="cs">Obecně - včetně pozdějších dat</span><span class="en">In general - including later data</span></h3>
+        <p class="muted small"><span class="cs">Analogy se hledají v celé historii, tedy i mezi kvartály, které přišly až později (vyloučené je jen okolí vybraného kvartálu). Ukazuje, jak dobře srovnání funguje, když se může „naučit“ ze všech dostupných dat - výsledek je proto optimističtější než historický.</span><span class="en">Analogues are searched across the whole history, including quarters that came later (only the neighbourhood of the quarter is excluded). It shows how well the comparison works when it can “learn” from all available data, so the result is more optimistic than the historical one.</span></p>
         <div class="summary num bt-tiles"></div>
         <div class="chart bt-chart"></div>
         <div class="legend bt-legend"></div>
@@ -380,9 +380,9 @@
       <ol>
         <li><strong>Data.</strong> Čtvrtletní data za USA z databáze <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a> (Federal Reserve Bank of St. Louis), od roku 1947. Měsíční řady jsou zprůměrované do čtvrtletí. Index S&amp;P 500 pochází z dat <a href="https://shillerdata.com/" target="_blank" rel="noopener">Roberta Shillera</a>, výnos ze zisků (E/P) a CAPE z <a href="https://www.multpl.com/" target="_blank" rel="noopener">multpl.com</a>, sentiment investorů z průzkumu <a href="https://www.aaii.com/sentimentsurvey" target="_blank" rel="noopener">AAII</a> (od roku 1987) a spotřebitelský sentiment Michiganské univerzity (od roku 1952) i předstihový ukazatel OECD (CLI, od roku 1955) z FREDu. Graf výnosu 10letého dluhopisu před rokem 1953 doplňují Shillerova data. Data se automaticky aktualizují každý týden.</li>
         <li><strong>Standardizace.</strong> Každý ukazatel se převede na z-skóre (odchylka od dlouhodobého průměru v násobcích směrodatné odchylky), aby se daly sčítat inflace v procentech i spready v procentních bodech.</li>
-        <li><strong>Okno.</strong> Porovnává se nejen samotný kvartál, ale celá trajektorie za zvolené okno – tím se zachytí i trend (např. „inflace roste, nezaměstnanost klesá“). V režimu „jen tvar“ se od každé řady v okně odečte její průměr, takže rozhoduje směr vývoje, ne úroveň.</li>
+        <li><strong>Okno.</strong> Porovnává se nejen samotný kvartál, ale celá trajektorie za zvolené okno - tím se zachytí i trend (např. „inflace roste, nezaměstnanost klesá“). V režimu „jen tvar“ se od každé řady v okně odečte její průměr, takže rozhoduje směr vývoje, ne úroveň.</li>
         <li><strong>Vzdálenost.</strong> Pro každý porovnávaný kvartál se spočítá euklidovská vzdálenost z-skóre (odmocnina z průměru druhých mocnin rozdílů) přes všechny ukazatele a kvartály v okně, které jsou k dispozici pro oba. Podobnost = 100 × e<sup>−vzdálenost</sup>, tedy 100 % je shoda.</li>
-        <li><strong>Okolí.</strong> Sousední kvartály se vylučují, protože by vycházely jako nejpodobnější už jen díky časové blízkosti. Ve starších obdobích chybí některé řady (např. 10letý výnos až od roku 1953) – porovnání se pak počítá jen z dostupných ukazatelů a kvartály, kterým chybí víc než 40 % údajů, se vynechají.</li>
+        <li><strong>Okolí.</strong> Sousední kvartály se vylučují, protože by vycházely jako nejpodobnější už jen díky časové blízkosti. Ve starších obdobích chybí některé řady (např. 10letý výnos až od roku 1953) - porovnání se pak počítá jen z dostupných ukazatelů a kvartály, kterým chybí víc než 40 % údajů, se vynechají.</li>
       </ol>
       <p>Historická podobnost není předpověď: pomáhá najít období, ze kterých se dá poučit, ne říct, co přijde.</p>
     </section>
@@ -413,7 +413,7 @@
   const EN_NAMES = {
     gdp_yoy: 'Real GDP growth (y/y)', gdp_qoq: 'Real GDP growth (q/q, annualised)', inv_yoy: 'Real investment growth (y/y)',
     ip_yoy: 'Industrial production (y/y)', cpi_yoy: 'CPI inflation (y/y)', unrate: 'Unemployment rate',
-    unrate_d4: 'Change in unemployment (y/y)', pay_yoy: 'Employment – payrolls (y/y)', tb3: 'Short-term rate (3M T-bill)',
+    unrate_d4: 'Change in unemployment (y/y)', pay_yoy: 'Employment - payrolls (y/y)', tb3: 'Short-term rate (3M T-bill)',
     tb3_d4: 'Change in short-term rate (y/y)', real_rate: 'Real short-term rate (3M − inflation)', gs10: '10-year Treasury yield',
     term: 'Yield curve slope (10Y − 3M)', credit: 'Credit spread (Baa − Aaa)', oil_yoy: 'WTI oil price (y/y)',
     sp_yoy: 'S&P 500 return (y/y)', ey: 'S&P 500 earnings yield (E/P)', cape: 'Shiller P/E (CAPE)',
@@ -436,8 +436,8 @@
     fin: ['tb3', 'tb3_d4', 'real_rate', 'gs10', 'term', 'credit', 'oil_yoy', 'sp_yoy', 'ey', 'cape', 'sent_aaii'],
   };
   const $ = (id) => document.getElementById(id);
-  const fmt = (v, d = 1) => v == null || !isFinite(v) ? '–' : v.toLocaleString(L('cs-CZ', 'en-US'), { minimumFractionDigits: d, maximumFractionDigits: d });
-  const sgn = (v, d = 1) => v == null ? '–' : (v > 0 ? '+' : '') + fmt(v, d);
+  const fmt = (v, d = 1) => v == null || !isFinite(v) ? '-' : v.toLocaleString(L('cs-CZ', 'en-US'), { minimumFractionDigits: d, maximumFractionDigits: d });
+  const sgn = (v, d = 1) => v == null ? '-' : (v > 0 ? '+' : '') + fmt(v, d);
 
   let D, IND = {}, Z = {}, T = 0, sel = new Set(DEFAULT), lastScores = null, analog = null;
 
@@ -486,7 +486,7 @@
     readHash();
     syncChecks();
 
-    // Velký výběr kvartálu: rok + Q1–Q4 + šipky; stav drží skrytý #q (index do D.quarters)
+    // Velký výběr kvartálu: rok + Q1-Q4 + šipky; stav drží skrytý #q (index do D.quarters)
     const setQ = (i) => { if (i < 0 || i >= T) return; $('q').value = i; update(); };
     $('qy').addEventListener('change', () => {
       const y = $('qy').value, cur = D.quarters[+$('q').value].slice(5);
@@ -538,13 +538,13 @@
     $('qLatest').hidden = t === T - 1;
   }
   function setSrcNote() {
-    const range = `${ql(D.quarters[0])} – ${ql(D.quarters[T - 1])}`, upd = new Date(D.updated).toLocaleDateString(L('cs-CZ', 'en-US'));
+    const range = `${ql(D.quarters[0])} - ${ql(D.quarters[T - 1])}`, upd = new Date(D.updated).toLocaleDateString(L('cs-CZ', 'en-US'));
     $('srcNote').textContent = L(`Zdroj: ${D.source}. Data za ${D.country}, ${range}, aktualizováno ${upd}.`, `Source: ${D.source}. US data, ${range}, updated ${upd}.`)
       + (D.sp500 ? ' S&P 500: Robert Shiller.' : '');
   }
   function renderInds() {
     $('inds').innerHTML = D.indicators.map(ind =>
-      `<label class="check"><input type="checkbox" value="${ind.id}"${sel.has(ind.id) ? ' checked' : ''}><span>${iname(ind)} <span class="muted small">(${firstYear(ind)}–)</span></span></label>`).join('');
+      `<label class="check"><input type="checkbox" value="${ind.id}"${sel.has(ind.id) ? ' checked' : ''}><span>${iname(ind)} <span class="muted small">(${firstYear(ind)}-)</span></span></label>`).join('');
   }
   // Vlastní rozbalovací výběr roku (nativní <select> nejde animovat ani stylovat)
   function setupYearMenu() {
@@ -715,7 +715,7 @@
     const recN = recs.filter(x => x.rec).length;
     $('summary').innerHTML = picked.length ? `
       <div class="tile"><div class="v">${fmt(picked[0].sim, 0)}${PCT()}</div><div class="k">${L('podobnost nejbližšího analogu', 'similarity of the closest analogue')} (${ql(D.quarters[picked[0].c])})</div></div>
-      <div class="tile"><div class="v">${recs.length ? `${recN} ${L('z', 'of')} ${recs.length}` : '–'}</div><div class="k">${L(`analogů, po kterých do ${recLabel(recYears())} začala nebo trvala recese`, `analogues followed by a recession within ${recLabel(recYears())}`)}</div></div>
+      <div class="tile"><div class="v">${recs.length ? `${recN} ${L('z', 'of')} ${recs.length}` : '-'}</div><div class="k">${L(`analogů, po kterých do ${recLabel(recYears())} začala nebo trvala recese`, `analogues followed by a recession within ${recLabel(recYears())}`)}</div></div>
       <div class="tile"><div class="v">${fmt(avg(o.map(x => x.gdp)))}${PCT()}</div><div class="k">${L('průměrný růst HDP r/r o rok později', 'average GDP growth y/y one year later')}</div></div>
       <div class="tile"><div class="v">${sgn(avg(o.map(x => x.du)))} ${PP()}</div><div class="k">${L('průměrná změna nezaměstnanosti během roku', 'average change in unemployment over the year')}</div></div>` : '';
   }
@@ -730,8 +730,8 @@
         <td class="r">${fmt(IND.gdp_yoy.values[p.c])}${PCT()}</td>
         <td class="r">${fmt(IND.cpi_yoy.values[p.c])}${PCT()}</td>
         <td class="r">${fmt(IND.unrate.values[p.c])}${PCT()}</td>
-        <td class="r">${o.gdp == null ? '–' : fmt(o.gdp) + PCT()}</td>
-        <td class="r">${o.du == null ? '–' : sgn(o.du) + ' ' + PP()}</td>
+        <td class="r">${o.gdp == null ? '-' : fmt(o.gdp) + PCT()}</td>
+        <td class="r">${o.du == null ? '-' : sgn(o.du) + ' ' + PP()}</td>
         <td>${o.rec == null ? `<span class="muted">${L('zatím nevíme', 'not known yet')}</span>` : o.rec ? `<span class="tag rec">${L('ano', 'yes')}</span>` : `<span class="tag">${L('ne', 'no')}</span>`}</td>
       </tr>`;
     }).join('') || `<tr><td colspan="9" class="muted">${L('Žádný srovnatelný kvartál.', 'No comparable quarter.')}</td></tr>`;
@@ -768,7 +768,7 @@
     const box = $('multiples');
     box.innerHTML = '';
     const t = lastScores.t, a = analog, W = +$('w').value;
-    $('cmpLabel').textContent = a == null ? '–' : `${D.quarters[t].replace('Q', ' Q')} vs. ${D.quarters[a].replace('Q', ' Q')}`;
+    $('cmpLabel').textContent = a == null ? '-' : `${D.quarters[t].replace('Q', ' Q')} vs. ${D.quarters[a].replace('Q', ' Q')}`;
     $('cmpLegend').innerHTML = a == null ? '' : `<span><i class="sw t"></i>${ql(D.quarters[t])} (${L('vybraný', 'selected')})</span><span><i class="sw a"></i>${ql(D.quarters[a])} (${L('analog', 'analogue')})</span>`;
     if (a == null) return;
     const before = Math.max(8, W + 2), after = 8;
@@ -817,7 +817,7 @@
           if (val == null) d.setAttribute('visibility', 'hidden');
           else { d.setAttribute('cx', X(o)); d.setAttribute('cy', Y(val)); d.setAttribute('visibility', 'visible'); }
         });
-        const qt = t + o >= 0 && t + o < T ? D.quarters[t + o] : '–', qa = a + o >= 0 && a + o < T ? D.quarters[a + o] : '–';
+        const qt = t + o >= 0 && t + o < T ? D.quarters[t + o] : '-', qa = a + o >= 0 && a + o < T ? D.quarters[a + o] : '-';
         tip.innerHTML = `<b>${o > 0 ? '+' + o : o} ${L('kv.', 'q')}</b><br><span class="dot" style="background:var(--s-target)"></span>${qt.replace('Q', ' Q')}: ${fmt(tv[i], 2)}<br><span class="dot" style="background:var(--s-analog)"></span>${qa.replace('Q', ' Q')}: ${fmt(av[i], 2)}`;
         tip.style.display = 'block';
         const left = X(o) / Wd * r.width;
@@ -983,13 +983,13 @@
       zeroN: zero.length, zeroOk: zero.filter(r => !r.a).length, from: rows[0].t,
     };
   }
-  const pct0 = (x) => x == null ? '–' : fmt(100 * x, 0) + PCT();
+  const pct0 = (x) => x == null ? '-' : fmt(100 * x, 0) + PCT();
   const part = (mode) => document.querySelector(`.bt-part[data-mode="${mode}"]`);
   function btTilesHtml(m, yrs) {
     return `
       <div class="tile"><div class="v">${pct0(m.acc)}</div><div class="k">${L(`správných odhadů „recese do ${yrs}: ano/ne“ (hranice 50 %), ${m.n} kvartálů od ${ql(D.quarters[m.from])}; tip „${m.base < 0.5 ? 'nikdy' : 'vždy'} recese“ by trefil ${pct0(Math.max(m.base, 1 - m.base))}`, `correct “recession within ${yrs}: yes/no” calls (50% threshold), ${m.n} quarters since ${ql(D.quarters[m.from])}; always guessing “${m.base < 0.5 ? 'no' : 'yes'}” would score ${pct0(Math.max(m.base, 1 - m.base))}`)}</div></div>
       <div class="tile"><div class="v">${pct0(m.prec)}</div><div class="k">${L(`když většina analogů měla recesi, recese do ${yrs} opravdu přišla (${m.tp} z ${m.tp + m.fp})`, `when most analogues had a recession, one really came within ${yrs} (${m.tp} of ${m.tp + m.fp})`)}</div></div>
-      <div class="tile"><div class="v">${m.zeroN ? pct0(m.zeroOk / m.zeroN) : '–'}</div><div class="k">${L(`když žádný z analogů recesi neměl, opravdu nepřišla (${m.zeroOk} z ${m.zeroN})`, `when none of the analogues had a recession, none came (${m.zeroOk} of ${m.zeroN})`)}</div></div>
+      <div class="tile"><div class="v">${m.zeroN ? pct0(m.zeroOk / m.zeroN) : '-'}</div><div class="k">${L(`když žádný z analogů recesi neměl, opravdu nepřišla (${m.zeroOk} z ${m.zeroN})`, `when none of the analogues had a recession, none came (${m.zeroOk} of ${m.zeroN})`)}</div></div>
       <div class="tile"><div class="v">${sgn(100 * m.bss, 0)}${PCT()}</div><div class="k">${L('zlepšení přesnosti oproti prostému odhadu podle průměrné četnosti recesí (Brier skill score; nad nulou = lepší)', 'accuracy gain over a naive forecast from the average recession frequency (Brier skill score; above zero = better)')}</div></div>`;
   }
   function renderBt(bt, mode) {
@@ -1003,11 +1003,11 @@
     q('.bt-tiles').innerHTML = btTilesHtml(m, yrs);
     renderBtChart(bt, q('.bt-chart'));
     q('.bt-legend').innerHTML = `<span><i class="sw t"></i>${L(`odhad pravděpodobnosti recese do ${yrs}`, `estimated probability of a recession within ${yrs}`)}</span><span><i class="sw r"></i>${L('recese (podle NBER)', 'recession (according to NBER)')}</span>`;
-    const buckets = [[0, 0, '0 %'], [0.001, 0.399, '1–39 %'], [0.4, 0.599, '40–59 %'], [0.6, 0.999, '60–99 %'], [1, 1, '100 %']];
+    const buckets = [[0, 0, '0 %'], [0.001, 0.399, '1-39 %'], [0.4, 0.599, '40-59 %'], [0.6, 0.999, '60-99 %'], [1, 1, '100 %']];
     q('.bt-cal').innerHTML = `<thead><tr><th>${L('Podíl analogů s recesí', 'Share of analogues with a recession')}</th><th class="r">${L('Počet kvartálů', 'Quarters')}</th><th class="r">${L(`Recese do ${yrs} opravdu přišla`, `Recession within ${yrs} actually came`)}</th></tr></thead><tbody>` +
       buckets.map(([lo, hi, lab]) => {
         const rs = bt.rows.filter(r => r.p >= lo - 1e-9 && r.p <= hi + 1e-9), k = rs.filter(r => r.a).length;
-        return `<tr><td>${LANG === 'en' ? lab.replace(' %', '%') : lab}</td><td class="r">${rs.length}</td><td class="r">${rs.length ? pct0(k / rs.length) + ` <span class="muted small">(${k})</span>` : '–'}</td></tr>`;
+        return `<tr><td>${LANG === 'en' ? lab.replace(' %', '%') : lab}</td><td class="r">${rs.length}</td><td class="r">${rs.length ? pct0(k / rs.length) + ` <span class="muted small">(${k})</span>` : '-'}</td></tr>`;
       }).join('') + '</tbody>';
   }
   function renderBtChart(bt, box) {
@@ -1080,7 +1080,7 @@
     $('btBest').hidden = false; $('btNote').hidden = false;
     const recN = D.recession.filter((r, i) => r && !D.recession[i - 1]).length;
     document.querySelectorAll('.recN').forEach(e => { e.textContent = recN; });
-    const titles = { hist: L('Historicky – jen data dostupná v daném okamžiku', 'Historically – only data available at the time'), gen: L('Obecně – včetně pozdějších dat', 'In general – including later data') };
+    const titles = { hist: L('Historicky - jen data dostupná v daném okamžiku', 'Historically - only data available at the time'), gen: L('Obecně - včetně pozdějších dat', 'In general - including later data') };
     $('btBest').className = 'bt-best';
     $('btBest').innerHTML = MODES.map(mode => `<h4>${titles[mode]}</h4><div class="tbl-wrap"><table class="num bt-table" style="margin-top:0.5rem">
       <thead><tr><th>#</th><th>${L('Nastavení', 'Settings')}</th><th class="r">${L('Zlepšení (BSS)', 'Gain (BSS)')}</th><th class="r">${L('Správně', 'Correct')}</th><th></th></tr></thead><tbody>` +
