@@ -54,7 +54,7 @@ export function fromSheets(sheets) {
     }
   } catch (e) { /* list je nepovinný */ }
 
-  // Ceny, měny a kurzy jsou nepovinné – při tržním ocenění je doplní applyMarket z denních dat
+  // Ceny, měny a kurzy jsou nepovinné - při tržním ocenění je doplní applyMarket z denních dat
   const instruments = hasSheet(sheets, 'Instrumenty')
     ? table(sheets, 'Instrumenty', { ticker: 'Ticker', name: '?Název', isin: '?ISIN', currency: '?Měna', assetClass: '?Třída', price: '?Cena' })
       .map(r => ({ ticker: String(r.ticker).trim(), name: r.name ?? '', assetClass: r.assetClass ?? '',
@@ -99,7 +99,7 @@ export function fromSheets(sheets) {
 
 // Přepíše ceny a kurzy aktuálními tržními daty (market.json). Instrumenty, pro které
 // tržní cena chybí nebo je v jiné měně, si ponechají cenu ze souboru.
-// isinPrices: { ISIN: {price, currency, date, symbol, source} } – denně předstažené běžné ETF
+// isinPrices: { ISIN: {price, currency, date, symbol, source} } - denně předstažené běžné ETF
 // a ceny dohledané Workerem. Použijí se, když pro ticker není cena z denního stažení.
 export function applyMarket(data, market, isinPrices = {}) {
   const fx = { ...data.fx }, applied = [], kept = [], viaIsin = [], dates = [];

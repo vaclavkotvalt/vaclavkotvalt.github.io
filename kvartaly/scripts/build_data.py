@@ -75,7 +75,7 @@ def fetch(series_id):
     return [(date, float(value)) for date, value in rows if value not in ("", ".")]
 
 
-# S&P 500 (měsíční průměry denních uzávěrek, data R. Shillera) – jen pro graf, ne pro podobnost
+# S&P 500 (měsíční průměry denních uzávěrek, data R. Shillera) - jen pro graf, ne pro podobnost
 SP500_CSV = "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv"
 
 
@@ -88,7 +88,7 @@ def fetch_shiller():
     return col("SP500"), col("Long Interest Rate")
 
 
-# Ocenění trhu (měsíčně od 1871, aktuální odhady) – tabulky z multpl.com
+# Ocenění trhu (měsíčně od 1871, aktuální odhady) - tabulky z multpl.com
 MULTPL = "https://www.multpl.com/{}/table/by-month"
 MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun",
                                        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
@@ -209,7 +209,7 @@ def main():
         "cpi_yoy":   ("Inflace CPI (r/r)", "%", lambda k: yoy("CPIAUCSL", k)),
         "unrate":    ("Míra nezaměstnanosti", "%", lambda k: val("UNRATE", k)),
         "unrate_d4": ("Změna nezaměstnanosti (r/r)", "p. b.", lambda k: d4("UNRATE", k)),
-        "pay_yoy":   ("Zaměstnanost – payrolls (r/r)", "%", lambda k: yoy("PAYEMS", k)),
+        "pay_yoy":   ("Zaměstnanost - payrolls (r/r)", "%", lambda k: yoy("PAYEMS", k)),
         "tb3":       ("Krátkodobá sazba (3M T-bill)", "%", lambda k: val("TB3MS", k)),
         "tb3_d4":    ("Změna krátkodobé sazby (r/r)", "p. b.", lambda k: d4("TB3MS", k)),
         "real_rate": ("Reálná krátkodobá sazba (3M − inflace)", "%", lambda k: diff(val("TB3MS", k), yoy("CPIAUCSL", k))),
@@ -256,7 +256,7 @@ def main():
             "values": [clean(v) for v in us10y],
         }
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"{OUT}: {data['quarters'][0]}–{data['quarters'][-1]}, {len(indicators)} ukazatelů")
+    print(f"{OUT}: {data['quarters'][0]}-{data['quarters'][-1]}, {len(indicators)} ukazatelů")
 
 
 if __name__ == "__main__":
