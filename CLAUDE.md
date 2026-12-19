@@ -38,6 +38,9 @@ přeskočené – web se aktualizuje až dalším commitem do `main`.
 - Obě stránky jsou dvojjazyčné (CZ/EN, sdílený klíč `lang` v localStorage). Statický text
   přes `<span class="cs">…</span><span class="en">…</span>`, v `kvartaly/` dynamický text přes
   `L('česky', 'English')`. Každý nový text přidávej v obou jazycích.
+- Návštěvnost měří Cloudflare Web Analytics (bez cookies): skript `static.cloudflareinsights.com/beacon.min.js`
+  těsně před `</body>` na všech veřejných stránkách; na novou stránku přidej stejný řádek jako v `index.html`.
+  `hudba/` a `android/` ho záměrně nemají.
 - `sitemap.xml` + `robots.txt` pro Google Search Console: novou stránku přidej do sitemapy
   a u změněných stránek aktualizuj `<lastmod>`.
 
