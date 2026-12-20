@@ -38,7 +38,7 @@ přeskočené - web se aktualizuje až dalším commitem do `main`.
 - Obě stránky jsou dvojjazyčné (CZ/EN, sdílený klíč `lang` v localStorage). Statický text
   přes `<span class="cs">…</span><span class="en">…</span>`, v `kvartaly/` dynamický text přes
   `L('česky', 'English')`. Každý nový text přidávej v obou jazycích.
-- V textech webu nepoužívej dlouhé pomlčky („-“, „-“), ani v rozsazích let a v titulcích; místo nich
+- V textech webu nepoužívej dlouhé pomlčky (en dash U+2013 ani em dash U+2014), ani v rozsazích let a v titulcích; místo nich
   obyčejný spojovník „-“, dvojtečku, čárku nebo jinou formulaci (majitel je nechce, působí jako text od AI).
 - Návštěvnost měří Cloudflare Web Analytics (bez cookies): skript `static.cloudflareinsights.com/beacon.min.js`
   těsně před `</body>` na všech veřejných stránkách; na novou stránku přidej stejný řádek jako v `index.html`.
