@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="cs" data-lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proč se ropný šok nešíří - Václav Kotvalt</title>
+<meta name="description" content="Na amerických datech od roku 1960: ze 14 velkých ropných šoků zvedly jádrovou inflaci jen 3. Rozhoduje trh práce, peníze a úspory. Regrese a test mimo vzorek.">
+<meta name="author" content="Václav Kotvalt">
+<link rel="canonical" href="https://vaclavkotvalt.cz/zapisnik/ropa-a-inflace/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vaclavkotvalt.cz/zapisnik/ropa-a-inflace/">
+<meta property="og:title" content="Proč se ropný šok nešíří - Václav Kotvalt">
+<meta property="og:description" content="Na amerických datech od roku 1960: ze 14 velkých ropných šoků zvedly jádrovou inflaci jen 3. Rozhoduje trh práce, peníze a úspory. Regrese a test mimo vzorek.">
+<meta property="og:image" content="https://vaclavkotvalt.cz/zapisnik/ropa-a-inflace/epizody-cs.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Písma: velké nadpisy stránek (h1) patkové, veškerý ostatní text Montserrat */
+    --font-heading: "Newsreader", Georgia, serif;
+    --font-text: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bg: #0d1a2b; --surface: #132339; --line: #23364f; --text: #e6ecf4;
+    --muted: #92a3ba; --accent: #8ab8ff; --accent-ink: #0d1a2b;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font-text);
+    font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  html[data-lang="cs"] .en, html[data-lang="en"] .cs { display: none !important; }
+
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar-in { max-width: 68rem; margin: 0 auto; padding: 0.85rem 16px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .bar a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+  .bar a:hover { color: var(--text); }
+  .logo { width: 1.5em; height: 1.5em; flex: none; fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .brand { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .bar .name { font-size: 1.15rem; color: var(--text); }
+  .bar-right { display: flex; align-items: center; gap: 1rem; }
+  @media (max-width: 560px) { .bar .back-long { display: none; } } /* na úzkém telefonu by se lišta nevešla */
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .lang button {
+    font: inherit; font-size: 0.85rem; padding: 0.3rem 0.7rem; border: 0; cursor: pointer;
+    background: transparent; color: var(--muted);
+  }
+  .lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+
+  main { max-width: 68rem; margin: 0 auto; padding: 0 16px 4rem; }
+  h1 { font-family: var(--font-heading); font-weight: 300; font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1; letter-spacing: -0.02em; margin: 3.5rem 0 1.25rem; }
+  .lead { color: var(--muted); max-width: 40rem; font-size: 1.2rem; margin: 0 0 3rem; }
+  h2 { font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin: 0; }
+
+  section.block { padding: 3rem 0; border-top: 1px solid var(--line); display: grid; gap: 1.25rem 3rem; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { section.block { grid-template-columns: 14rem 1fr; } }
+  .prose { max-width: 40rem; }
+  .prose p { margin: 0 0 1rem; }
+
+  .steps { list-style: none; margin: 0; padding: 0; max-width: 42rem; }
+  .steps li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .steps li:first-child { border-top: 1px solid var(--line); }
+  .steps .place { font-size: 2.1rem; line-height: 1; color: var(--accent); }
+  .steps .place small { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 0.35rem; }
+  .steps .what { font-weight: 500; }
+  .steps .detail { color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
+
+  .media { list-style: none; margin: 0; padding: 0; max-width: 42rem; }
+  .media li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  .media li:first-child { border-top: 1px solid var(--line); }
+  .media a { font-size: 1.15rem; text-decoration: none; color: var(--text); }
+  .media a:hover { color: var(--accent); text-decoration: underline; }
+  .media p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+  .btn {
+    display: inline-block; padding: 0.7rem 1.25rem; border-radius: 6px; text-decoration: none;
+    font-weight: 500; font-size: 0.98rem; border: 1px solid var(--line); color: var(--text); background: var(--surface);
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  footer { max-width: 68rem; margin: 0 auto; padding: 1.5rem 16px 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+</style>
+
+<style>
+  .meta { color: var(--muted); font-size: 0.95rem; margin: -0.5rem 0 2.5rem; }
+  .stats { display: grid; grid-template-columns: 1fr;  gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 0 0 1rem; }
+  @media (min-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } }
+  section.block > * { min-width: 0; }
+  .stat { background: var(--surface); padding: 1.1rem 1.2rem; }
+  .stat .n { font-family: var(--font-heading); font-size: 2.6rem; line-height: 1; color: var(--accent); }
+  .stat .t { color: var(--muted); font-size: 0.92rem; margin-top: 0.45rem; }
+  figure { margin: 0.5rem 0 1.5rem; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
+  .prose h3 { font-size: 1.1rem; font-weight: 600; margin: 1.6rem 0 0.5rem; }
+  .prose ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .prose li { margin: 0.3rem 0; }
+  .tbl-wrap { overflow-x: auto; margin: 0 0 1.5rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 500; white-space: normal; vertical-align: bottom; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.ongoing td { color: var(--muted); }
+  .note { color: var(--muted); font-size: 0.92rem; border-left: 2px solid var(--line); padding-left: 1rem; max-width: 40rem; }
+  .eq { margin: 0.5rem 0 1.2rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; max-width: 44rem; }
+  .eq math { font-size: 1.15rem; margin: 0.6rem 0; color: var(--text); }
+  @media (max-width: 480px) { .eq { padding: 0.8rem; } .eq math { font-size: 0.95rem; } }
+  .eq p { color: var(--muted); font-size: 0.92rem; margin: 0.6rem 0; max-width: none; }
+  .posts { list-style: none; margin: 0; padding: 0; max-width: 44rem; }
+  .posts li { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+  .posts li:first-child { border-top: 1px solid var(--line); }
+  .posts a.t { font-size: 1.3rem; text-decoration: none; color: var(--text); }
+  .posts a.t:hover { color: var(--accent); text-decoration: underline; }
+  .posts .d { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .posts p { margin: 0.35rem 0 0; color: var(--muted); }
+</style>
+<script>
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem('lang'); } catch (e) {}
+    l = l || ((navigator.language || 'cs').toLowerCase().indexOf('cs') === 0 ? 'cs' : 'en');
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="name brand" href="/"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M16 20 L50 80 L50 20"/><path d="M86 20 L50 54 L86 80"/></svg><span>Václav Kotvalt</span></a>
+  <div class="bar-right">
+    <a href="/zapisnik/"><span class="cs">← Zápisník</span><span class="en">← Notebook</span></a>
+    <div class="lang" role="group" aria-label="Jazyk / Language">
+      <button type="button" data-set="cs" aria-pressed="true">CZ</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div></header>
+
+
+<main>
+  <h1><span class="cs">Proč se ropný šok nešíří</span><span class="en">Why the oil shock does not spread</span></h1>
+  <p class="lead"><span class="cs">Ropa letos po narušení tankerové dopravy v Hormuzském průlivu zdražila meziročně až o 68 %. V článku pro The Confluence jsem tvrdil, že se tento šok do širší inflace nepropíše, protože mu chybí poptávka. Ověřil jsem to na amerických datech od roku 1960.</span><span class="en">After the disruption of tanker traffic in the Strait of Hormuz, oil rose as much as 68 % year on year this year. In an article for The Confluence I argued that this shock will not feed into broader inflation because demand is missing. I tested that claim on US data since 1960.</span></p>
+  <p class="meta"><span class="cs">22. prosince 2026 · Václav Kotvalt · data do listopadu 2026</span><span class="en">22 December 2026 · Václav Kotvalt · data through November 2026</span></p>
+
+  <section class="block" aria-labelledby="h-short">
+    <h2 id="h-short"><span class="cs">Ve zkratce</span><span class="en">In short</span></h2>
+    <div>
+      <div class="stats">
+        <div class="stat"><div class="n"><span class="cs">3 z 14</span><span class="en">3 of 14</span></div><div class="t"><span class="cs">velkých ropných šoků od roku 1960 zvedly jádrovou inflaci o víc než 1,5 p.b.</span><span class="en">major oil shocks since 1960 lifted core inflation by more than 1.5 pp</span></div></div>
+        <div class="stat"><div class="n"><span class="cs">1 rok</span><span class="en">1 year</span></div><div class="t"><span class="cs">zhruba tak dlouho trvá, než efekt ropy z celkové inflace vyprchá</span><span class="en">roughly how long it takes for the effect of oil to fade from headline inflation</span></div></div>
+        <div class="stat"><div class="n">29 %</div><div class="t"><span class="cs">změn jádrové inflace od roku 1979 vysvětluje model, samotná ropa z toho jen 3 p.b.</span><span class="en">of changes in core inflation since 1979 are explained by the model, oil itself only 3 pp</span></div></div>
+        <div class="stat"><div class="n">≈ 0</div><div class="t"><span class="cs">tolik model čeká, že letošní šok přidá k jádrové inflaci (−0,2 až +0,3 p.b.)</span><span class="en">is what the model expects this year’s shock to add to core inflation (−0.2 to +0.3 pp)</span></div></div>
+      </div>
+      <p class="note"><span class="cs">Ropa zvedne celkovou inflaci hned, ale do jádrové inflace se propíše jen tehdy, když má ekonomika vlastní palivo: silný trh práce, hodně peněz a úspor nebo neukotvená očekávání. Dnes chybí všechno z toho.</span><span class="en">Oil lifts headline inflation straight away, but it only feeds into core inflation when the economy has fuel of its own: a strong labour market, plenty of money and savings, or unanchored expectations. Today all of these are missing.</span></p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-head">
+    <h2 id="h-head"><span class="cs">Celková inflace reaguje hned, jádrová ne</span><span class="en">Headline inflation reacts at once, core does not</span></h2>
+    <div class="prose">
+      <p class="cs">Dražší ropa se během několika týdnů objeví v cenách benzínu a energií, tedy v celkové inflaci. Korelace meziroční změny ceny ropy s rozdílem mezi celkovou a jádrovou inflací je ve stejném měsíci 0,73, po půl roce 0,44 a po roce už jen 0,07. Šok tedy z celkové inflace zhruba do roka vyprchá. Jádrová inflace, tedy ceny bez potravin a energií, na samotnou ropu nereaguje: meziroční změna ceny ropy nepředpovídá, jak se jádrová inflace změní v příštím roce (t = 1,2).</p>
+      <p class="cs">Aby se ropný šok rozšířil, musí se z něj stát druhé kolo: firmy přenesou vyšší náklady do cen ostatního zboží a služeb a zaměstnanci si vyjednají vyšší mzdy. To se podle dat děje jen za určitých podmínek.</p>
+      <p class="en">More expensive oil shows up in petrol and energy prices within weeks, i.e. in headline inflation. The correlation between the year-on-year change in the oil price and the gap between headline and core inflation is 0.73 in the same month, 0.44 after six months and only 0.07 after a year. The shock thus fades from headline inflation within about a year. Core inflation, i.e. prices excluding food and energy, does not react to oil on its own: the year-on-year change in the oil price does not predict how core inflation will change over the next year (t = 1.2).</p>
+      <p class="en">For an oil shock to spread, it needs a second round: firms pass higher costs into the prices of other goods and services, and workers negotiate higher wages. According to the data, this only happens under certain conditions.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-ep">
+    <h2 id="h-ep"><span class="cs">Čtrnáct ropných šoků</span><span class="en">Fourteen oil shocks</span></h2>
+    <div>
+      <figure>
+        <img class="cs" src="epizody-cs.png" width="1200" height="720" alt="Sloupcový graf: změna jádrové inflace za 18 měsíců po 14 ropných šocích od roku 1960. Výrazně vzrostla jen v letech 1974 (+3,9 p.b.), 1979 (+1,7 p.b.) a 2021 (+5,0 p.b.).">
+        <img class="en" src="epizody-en.png" width="1200" height="720" alt="Bar chart: change in core inflation over 18 months after 14 oil shocks since 1960. It rose markedly only in 1974 (+3.9 pp), 1979 (+1.7 pp) and 2021 (+5.0 pp).">
+        <figcaption><span class="cs">Ropný šok: meziroční růst ceny ropy WTI o 35 % a víc poprvé po nejméně roce pod touto hranicí. Pod rokem začátku je nejvyšší meziroční růst ceny ropy během šoku. * Probíhající šok, změna za prvních 7 měsíců.</span><span class="en">Oil shock: a year-on-year rise in the WTI oil price of 35 % or more for the first time after at least a year below that threshold. Below the starting year is the highest year-on-year rise in the oil price during the shock. * Ongoing shock, change over the first 7 months.</span></figcaption>
+      </figure>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th><span class="cs">Začátek</span><span class="en">Start</span></th>
+            <th class="num"><span class="cs">Max. růst ropy</span><span class="en">Peak oil rise</span></th>
+            <th class="num"><span class="cs">Pracovní místa (prům. 12 měs.)</span><span class="en">Payrolls (12-mo. avg.)</span></th>
+            <th class="num"><span class="cs">Míra úspor</span><span class="en">Saving rate</span></th>
+            <th class="num"><span class="cs">Růst M2</span><span class="en">M2 growth</span></th>
+            <th class="num"><span class="cs">Jádrová inflace na začátku</span><span class="en">Core inflation at start</span></th>
+            <th class="num"><span class="cs">Změna za 18 měs. (p.b.)</span><span class="en">Change over 18 mo. (pp)</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td><b>1/1974</b></td><td class="num">184 %</td><td class="num">1,9 %</td><td class="num">14,3 %</td><td class="num">5,9 %</td><td class="num">5,2 %</td><td class="num"><b>+3,9</b></td></tr>
+            <tr><td><b>7/1979</b></td><td class="num">149 %</td><td class="num">2,1 %</td><td class="num">10,6 %</td><td class="num">8,0 %</td><td class="num">9,6 %</td><td class="num"><b>+1,7</b></td></tr>
+            <tr><td>3/1987</td><td class="num">84 %</td><td class="num">2,8 %</td><td class="num">8,1 %</td><td class="num">8,3 %</td><td class="num">3,6 %</td><td class="num">+1,0</td></tr>
+            <tr><td>9/1989</td><td class="num">47 %</td><td class="num">1,8 %</td><td class="num">7,9 %</td><td class="num">4,5 %</td><td class="num">4,2 %</td><td class="num">+1,1</td></tr>
+            <tr><td>10/1996</td><td class="num">43 %</td><td class="num">2,5 %</td><td class="num">6,1 %</td><td class="num">4,3 %</td><td class="num">2,5 %</td><td class="num">−0,4</td></tr>
+            <tr><td>7/1999</td><td class="num">144 %</td><td class="num">2,5 %</td><td class="num">4,4 %</td><td class="num">7,6 %</td><td class="num">2,1 %</td><td class="num">+0,5</td></tr>
+            <tr><td>12/2002</td><td class="num">73 %</td><td class="num">−0,3 %</td><td class="num">5,3 %</td><td class="num">6,0 %</td><td class="num">2,0 %</td><td class="num">−0,1</td></tr>
+            <tr><td>5/2004</td><td class="num">75 %</td><td class="num">1,5 %</td><td class="num">4,8 %</td><td class="num">5,1 %</td><td class="num">1,7 %</td><td class="num">+0,4</td></tr>
+            <tr><td>10/2007</td><td class="num">98 %</td><td class="num">0,2 %</td><td class="num">2,2 %</td><td class="num">5,9 %</td><td class="num">2,2 %</td><td class="num">−0,2</td></tr>
+            <tr><td>11/2009</td><td class="num">95 %</td><td class="num">−1,5 %</td><td class="num">5,5 %</td><td class="num">5,9 %</td><td class="num">1,7 %</td><td class="num">−0,3</td></tr>
+            <tr><td>5/2011</td><td class="num">37 %</td><td class="num">1,5 %</td><td class="num">6,3 %</td><td class="num">5,6 %</td><td class="num">1,5 %</td><td class="num">+0,5</td></tr>
+            <tr><td>12/2016</td><td class="num">76 %</td><td class="num">1,6 %</td><td class="num">5,0 %</td><td class="num">6,6 %</td><td class="num">2,2 %</td><td class="num">0,0</td></tr>
+            <tr><td>5/2018</td><td class="num">52 %</td><td class="num">1,5 %</td><td class="num">6,0 %</td><td class="num">3,8 %</td><td class="num">2,3 %</td><td class="num">+0,1</td></tr>
+            <tr><td><b>3/2021</b></td><td class="num">273 %</td><td class="num">5,0 %</td><td class="num">26,2 %</td><td class="num">21,5 %</td><td class="num">1,6 %</td><td class="num"><b>+5,0</b></td></tr>
+            <tr class="ongoing"><td>4/2026*</td><td class="num">68 %</td><td class="num">0,3 %</td><td class="num">4,4 %</td><td class="num">4,4 %</td><td class="num">2,7 %</td><td class="num">+0,2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p class="cs">Ze 14 velkých ropných šoků se jádrová inflace výrazně zvedla jen třikrát. Ve všech třech případech měla ekonomika vlastní palivo. V 70. letech už inflace běžela (5 až 10 %), lidé ji čekali i dál a domácnosti měly vysoké úspory. V roce 2021 zaplavily ekonomiku peníze ze stimulů (M2 meziročně +21,5 %), míra úspor vyletěla na 26 % a pracovní místa se rychle vracela. V ostatních epizodách se jádrová inflace pohnula nejvýš o 1,1 p.b., a to i když pracovní místa rostla solidně, jako v letech 1987, 1996 nebo 1999.</p>
+        <p class="en">Of the 14 major oil shocks, core inflation rose markedly only three times. In all three cases the economy had fuel of its own. In the 1970s inflation was already running (5 to 10 %), people expected it to continue and households had high savings. In 2021 the economy was flooded with stimulus money (M2 +21.5 % year on year), the saving rate jumped to 26 % and jobs were coming back fast. In the other episodes core inflation moved by at most 1.1 pp, even when job growth was solid, as in 1987, 1996 or 1999.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-model">
+    <h2 id="h-model"><span class="cs">Co rozhoduje: regrese</span><span class="en">What decides: regression</span></h2>
+    <div>
+    <div class="prose">
+      <p class="cs">Abych podmínky oddělil, odhadl jsem regresi změny jádrové inflace za příští rok na růstu ceny ropy a na jeho interakcích s růstem pracovních míst a s mírou úspor. Interakce měří, jestli se ropa propisuje víc, když je trh práce silný nebo úspory vysoké. Jako kontrolu přidávám inflační očekávání domácností (Michiganský průzkum, průměr za předchozích 12 měsíců), růst mezd a peněžní zásoby M2. Odhad je na měsíčních datech od roku 1979, se směrodatnými chybami robustními vůči autokorelaci (Newey-West, 12 zpoždění).</p>
+      <p class="en">To separate the conditions, I regressed the change in core inflation over the next year on the rise in the oil price and its interactions with payroll growth and the saving rate. The interactions measure whether oil passes through more when the labour market is strong or savings are high. As controls I add household inflation expectations (Michigan survey, average over the previous 12 months), wage growth and the M2 money supply. Estimated on monthly data since 1979, with standard errors robust to autocorrelation (Newey-West, 12 lags).</p>
+    </div>
+    <div class="eq">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><msub><mi>π</mi><mrow><mi>t</mi><mo>+</mo><mn>12</mn></mrow></msub><mo>=</mo><mi>α</mi><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>o</mi><mi>t</mi></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mi>o</mi><mi>t</mi></msub><mo>·</mo><msub><mi>n</mi><mi>t</mi></msub><mo>+</mo><msub><mi>β</mi><mn>3</mn></msub><msub><mi>o</mi><mi>t</mi></msub><mo>·</mo><msub><mi>s</mi><mi>t</mi></msub><mo>+</mo><msup><mi>γ</mi><mo>′</mo></msup><msub><mi>X</mi><mi>t</mi></msub><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></mrow></math>
+      <p><span class="cs">Δπ: změna meziroční jádrové inflace za 12 měsíců, o: meziroční růst ceny ropy, n: meziroční růst pracovních míst, s: míra úspor, X: samostatné proměnné (n, s, očekávání, minulá změna inflace, v plném modelu i růst mezd a M2).</span><span class="en">Δπ: change in year-on-year core inflation over 12 months, o: year-on-year rise in the oil price, n: year-on-year payroll growth, s: saving rate, X: standalone variables (n, s, expectations, past change in inflation, and in the full model also wage and M2 growth).</span></p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th><span class="cs">Období</span><span class="en">Sample</span></th>
+          <th class="num"><span class="cs">Základ: ropa × prac. místa (t)</span><span class="en">Base: oil × payrolls (t)</span></th>
+          <th class="num"><span class="cs">Základ: ropa × úspory (t)</span><span class="en">Base: oil × savings (t)</span></th>
+          <th class="num">R²</th>
+          <th class="num"><span class="cs">Plný: ropa × prac. místa (t)</span><span class="en">Full: oil × payrolls (t)</span></th>
+          <th class="num"><span class="cs">Plný: M2 (t)</span><span class="en">Full: M2 (t)</span></th>
+          <th class="num">R²</th>
+          <th class="num"><span class="cs">Z toho ropa (p.b.)</span><span class="en">Of which oil (pp)</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td><span class="cs">od 1979</span><span class="en">since 1979</span></td><td class="num">2,5</td><td class="num">2,9</td><td class="num">22 %</td><td class="num">1,4</td><td class="num">3,6</td><td class="num">29 %</td><td class="num">3</td></tr>
+          <tr><td><span class="cs">od 1979 bez covidu</span><span class="en">since 1979 ex Covid</span></td><td class="num">1,8</td><td class="num">1,7</td><td class="num">24 %</td><td class="num">1,9</td><td class="num">2,0</td><td class="num">29 %</td><td class="num">5</td></tr>
+          <tr><td><span class="cs">od 1985</span><span class="en">since 1985</span></td><td class="num">3,2</td><td class="num">2,6</td><td class="num">37 %</td><td class="num">1,1</td><td class="num">3,9</td><td class="num">52 %</td><td class="num">6</td></tr>
+          <tr><td><span class="cs">od 1985 bez covidu</span><span class="en">since 1985 ex Covid</span></td><td class="num">2,4</td><td class="num">0,8</td><td class="num">29 %</td><td class="num">2,8</td><td class="num">1,6</td><td class="num">40 %</td><td class="num">4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <ul class="cs">
+        <li><b>Trh práce je hlavní kanál.</b> V základním modelu se ropa propisuje víc, když rostou pracovní místa, a platí to ve třech ze čtyř období (t = 2,4 až 3,2).</li>
+        <li><b>Úspory ukazují stejným směrem, ale slaběji.</b> Významné jsou jen v obdobích s covidem, takže stojí hlavně na roce 2021.</li>
+        <li><b>Peníze vysvětlují rok 2021 lépe než ropa.</b> Po přidání M2 a mezd vysvětluje model 29 % změn jádrové inflace od roku 1979 (podle období 29 až 52 %), interakce ropy ale zeslábnou. Bez covidu interakce s pracovními místy drží (t = 1,9 a 2,8).</li>
+        <li><b>Ropa sama tvoří malou část.</b> Ze všech vysvětlených změn jádrové inflace připadají na ropu jen 3 až 6 p.b.</li>
+        <li><b>Vysoká očekávání předpovídají pozdější pokles inflace</b> (t = −2,5), nejspíš proto, že na ně Fed reaguje zpřísněním. Zvlášť jsem testoval i interakce ropy s očekáváními, mzdami, M2 a využitím kapacit, nezaměstnanost místo pracovních míst a vyřazení období oživení po recesích. Žádná z těchto variant nedala stabilnější výsledek.</li>
+      </ul>
+      <ul class="en">
+        <li><b>The labour market is the main channel.</b> In the base model oil passes through more when payrolls are growing, and this holds in three of four samples (t = 2.4 to 3.2).</li>
+        <li><b>Savings point the same way, but more weakly.</b> They are significant only in samples that include Covid, so they rest mainly on 2021.</li>
+        <li><b>Money explains 2021 better than oil.</b> After adding M2 and wages the model explains 29 % of changes in core inflation since 1979 (29 to 52 % depending on the sample), but the oil interactions weaken. Excluding Covid, the payroll interaction holds (t = 1.9 and 2.8).</li>
+        <li><b>Oil itself is a small part.</b> Of all explained changes in core inflation, oil accounts for only 3 to 6 pp.</li>
+        <li><b>High expectations predict a later fall in inflation</b> (t = −2.5), most likely because the Fed responds by tightening. I also tested interactions of oil with expectations, wages, M2 and capacity utilisation, unemployment instead of payrolls, and dropping post-recession recoveries. None of these variants gave a more stable result.</li>
+      </ul>
+    </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-oos">
+    <h2 id="h-oos"><span class="cs">Vysvětlí, ale nepředpoví</span><span class="en">Explains, but does not forecast</span></h2>
+    <div class="prose">
+      <p class="cs">Odhadnutý jen na datech dostupných v daném okamžiku předpovídal model změnu jádrové inflace v letech 1995 až 2025 hůř než prostý předpoklad, že se inflace nezmění. Průměrná chyba byla 1,64 p.b. u základního modelu a 1,76 p.b. u plného, proti 0,93 p.b. u předpovědi beze změny. Bez let 2020 až 2022 je poměr 0,78 a 0,92 proti 0,58. Důvod je jednoduchý: po roce 1985 přišel ropný šok do silné ekonomiky jen jednou, v roce 2021, takže se model neměl na čem učit. Model tedy dobře vysvětluje, <b>proč</b> se ropa v minulosti propsala jen výjimečně, ale jako nástroj na předpověď inflace neobstál.</p>
+      <p class="en">Estimated only on data available at each point in time, the model forecast changes in core inflation over 1995-2025 worse than the simple assumption that inflation stays unchanged. The average error was 1.64 pp for the base model and 1.76 pp for the full model, against 0.93 pp for the no-change forecast. Excluding 2020-2022 the comparison is 0.78 and 0.92 against 0.58. The reason is simple: after 1985 an oil shock hit a strong economy only once, in 2021, so the model had nothing to learn from. The model thus explains well <b>why</b> oil passed through only rarely in the past, but it did not hold up as an inflation forecasting tool.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-now">
+    <h2 id="h-now"><span class="cs">A co dnes</span><span class="en">And today</span></h2>
+    <div class="prose">
+      <p class="cs">Ropa WTI byla v říjnu 2026 meziročně dražší o 68 %, v listopadu o 49 %. Celková inflace je 3,7 %, jádrová 2,9 %. Podmínky pro druhé kolo ale chybí: pracovní místa rostou meziročně jen o 0,5 %, míra úspor je 4,1 %, peněžní zásoba M2 roste zhruba o 6 % a mzdy o 3,4 %. Model proto čeká, že šok velikosti toho letošního přidá k jádrové inflaci za rok −0,2 až +0,3 p.b. podle období a specifikace, tedy statisticky nulu. Jádrová inflace se od začátku šoku v dubnu zatím zvedla o 0,2 p.b.</p>
+      <p class="cs">Jedno riziko stojí za sledování: očekávání domácností podle Michiganského průzkumu jsou zvýšená (3,7 % v listopadu, průměr za rok 4,3 %), i když dlouhodobá tržní očekávání zůstávají kolem 2,5 %. A jádrovou inflaci mohou zvedat i jiné faktory než ropa, například cla.</p>
+      <p class="en">WTI oil was 68 % more expensive year on year in October 2026 and 49 % in November. Headline inflation is 3.7 %, core 2.9 %. The conditions for a second round are missing, however: payrolls are growing just 0.5 % year on year, the saving rate is 4.1 %, the M2 money supply is growing by about 6 % and wages by 3.4 %. The model therefore expects a shock the size of this year’s to add −0.2 to +0.3 pp to core inflation over a year depending on the sample and specification, i.e. statistically zero. Since the shock began in April, core inflation has risen by 0.2 pp so far.</p>
+      <p class="en">One risk is worth watching: household expectations in the Michigan survey are elevated (3.7 % in November, 4.3 % on average over the year), even though long-term market expectations remain around 2.5 %. And core inflation may also be lifted by factors other than oil, such as tariffs.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-method">
+    <h2 id="h-method"><span class="cs">Data a omezení</span><span class="en">Data and limitations</span></h2>
+    <div class="prose">
+      <ul class="cs">
+        <li>Data přes FRED, měsíčně do 11/2026: cena ropy WTI (WTISPLC), jádrová a celková inflace CPI (CPILFESL, CPIAUCSL), pracovní místa (PAYEMS), míra úspor (PSAVERT), inflační očekávání (MICH), hodinové mzdy (AHETPI), peněžní zásoba M2 (M2SL), využití kapacit (TCU) a spotřebitelský úvěr (TOTALSL). Chybějící říjen 2025 u pracovních míst a CPI je dopočten interpolací.</li>
+        <li>V regresi je růst ropy jako logaritmická meziroční změna, v tabulce a grafu jako běžná procentní změna. Oživení po recesích jsem vymezil jako 24 měsíců po dnu recese podle NBER.</li>
+        <li>Velkých ropných šoků je jen 14 a výrazný propis jen 3, výsledky tedy stojí na málo epizodách. Interakce ropy s trhem práce a s úsporami spolu souvisí, protože obojí bylo vysoké ve stejných obdobích.</li>
+        <li>Počty pracovních míst se výrazně revidují a používám dnešní, revidovaná data.</li>
+        <li>Navazuje na můj článek <a href="https://www.the-confluence.org/articles/the-shock-that-cannot-spread" target="_blank" rel="noopener">The Shock That Cannot Spread</a> a na zápisek <a href="/zapisnik/inflace-zpozdeny-ukazatel/">Inflace se dívá do minulosti</a>.</li>
+      </ul>
+      <ul class="en">
+        <li>Data via FRED, monthly through 11/2026: WTI oil price (WTISPLC), core and headline CPI (CPILFESL, CPIAUCSL), payrolls (PAYEMS), saving rate (PSAVERT), inflation expectations (MICH), hourly earnings (AHETPI), M2 money supply (M2SL), capacity utilisation (TCU) and consumer credit (TOTALSL). The missing October 2025 values for payrolls and CPI are interpolated.</li>
+        <li>In the regression the oil price rise is a log year-on-year change, in the table and chart a regular percentage change. Post-recession recoveries are defined as the 24 months after an NBER recession trough.</li>
+        <li>There are only 14 major oil shocks and only 3 with marked pass-through, so the results rest on few episodes. The oil interactions with the labour market and with savings are related, because both were high in the same periods.</li>
+        <li>Payroll numbers are revised heavily and I use today’s revised data.</li>
+        <li>This follows up on my article <a href="https://www.the-confluence.org/articles/the-shock-that-cannot-spread" target="_blank" rel="noopener">The Shock That Cannot Spread</a> and the note <a href="/zapisnik/inflace-zpozdeny-ukazatel/">Inflation looks backwards</a>.</li>
+      </ul>
+      <p class="note"><span class="cs">Text vyjadřuje můj osobní názor, nikoli názor mého zaměstnavatele, a není investičním doporučením.</span><span class="en">This text reflects my personal view, not that of my employer, and is not investment advice.</span></p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-more">
+    <h2 id="h-more"><span class="cs">Dál</span><span class="en">More</span></h2>
+    <div class="actions">
+      <a class="btn primary" href="/zapisnik/"><span class="cs">Další zápisky</span><span class="en">More notes</span></a>
+      <a class="btn" href="/zapisnik/inflace-zpozdeny-ukazatel/"><span class="cs">Inflace se dívá do minulosti</span><span class="en">Inflation looks backwards</span></a>
+      <a class="btn" href="/"><span class="cs">Hlavní stránka</span><span class="en">Main page</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Václav Kotvalt</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.lang button');
+    function setLang(l) {
+      root.setAttribute('data-lang', l);
+      root.setAttribute('lang', l);
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'); });
+      document.title = l === 'en' ? 'Why the oil shock does not spread - Václav Kotvalt' : 'Proč se ropný šok nešíří - Václav Kotvalt';
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    setLang(root.getAttribute('data-lang') === 'en' ? 'en' : 'cs');
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  })();
+</script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fe3ad7fc1447441998ae354cc45d6435"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
