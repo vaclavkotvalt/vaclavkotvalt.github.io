@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vaclavkotvalt.cz/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://vaclavkotvalt.cz/kvartaly/</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://vaclavkotvalt.cz/zapisnik/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://vaclavkotvalt.cz/zapisnik/bydleni-a-nezamestnanost/</loc>
@@ -26,6 +26,10 @@
   </url>
   <url>
     <loc>https://vaclavkotvalt.cz/zapisnik/inflace-zpozdeny-ukazatel/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://vaclavkotvalt.cz/zapisnik/ropa-a-inflace/</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>
