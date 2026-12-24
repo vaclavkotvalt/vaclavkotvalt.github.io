@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:10+00:00",
+ "updated": "2026-12-24T22:11+00:00",
  "fx": {
   "EUR": {
    "rate": 24.47,
@@ -68,9 +68,9 @@
    }
   },
   "IGLN": {
-   "price": 69.5825,
+   "price": 70.5475,
    "currency": "USD",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "source": "Yahoo Finance (IGLN.L)",
    "isinCheck": {
     "isin": "IE00B4ND3602",
