@@ -1,32 +1,32 @@
 {
- "updated": "2026-12-29T01:15+00:00",
+ "updated": "2026-12-29T22:50+00:00",
  "fx": {
   "EUR": {
-   "rate": 24.52,
-   "date": "2026-12-28",
+   "rate": 24.545,
+   "date": "2026-12-29",
    "source": "ČNB"
   },
   "USD": {
-   "rate": 22.963,
-   "date": "2026-12-28",
+   "rate": 23.019,
+   "date": "2026-12-29",
    "source": "ČNB"
   },
   "CHF": {
    "rate": 26.553,
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "source": "ČNB"
   },
   "GBP": {
-   "rate": 29.359,
-   "date": "2026-12-28",
+   "rate": 29.416,
+   "date": "2026-12-29",
    "source": "ČNB"
   }
  },
  "prices": {
   "VWCE": {
-   "price": 171.62,
+   "price": 172.16,
    "currency": "EUR",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "source": "Yahoo Finance (VWCE.DE)",
    "isinCheck": {
     "isin": "IE00BK5BQT80",
@@ -39,9 +39,9 @@
    }
   },
   "AVWS": {
-   "price": 25.225,
+   "price": 25.24,
    "currency": "EUR",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "source": "Yahoo Finance (AVWS.DE)",
    "isinCheck": {
     "isin": "IE0003R87OG3",
@@ -54,9 +54,9 @@
    }
   },
   "EUNA": {
-   "price": 4.8951,
+   "price": 4.8893,
    "currency": "EUR",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "source": "Yahoo Finance (EUNA.DE)",
    "isinCheck": {
     "isin": "IE00BDBRDM35",
@@ -68,9 +68,9 @@
    }
   },
   "IGLN": {
-   "price": 70.5475,
+   "price": 68.9675,
    "currency": "USD",
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "source": "Yahoo Finance (IGLN.L)",
    "isinCheck": {
     "isin": "IE00B4ND3602",
