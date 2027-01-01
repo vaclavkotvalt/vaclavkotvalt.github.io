@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T22:51:18.996Z",
+ "updated": "2027-01-01T22:52:16.949Z",
  "prices": {
   "IE00B5BMR087": {
    "price": 745.01,
@@ -283,7 +283,7 @@
   "IE00BG47KH54": {
    "price": 23.425,
    "currency": "EUR",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "symbol": "0ACD.L",
    "exchange": "LSE",
    "name": "VANG GLBAGG ETF EUR H ACC",
